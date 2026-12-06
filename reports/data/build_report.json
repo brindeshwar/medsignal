@@ -17,53 +17,57 @@
     "Borderline Personality Disorde": "Borderline Personality Disorder"
   },
   "rows_after_within_source_dedup": {
-    "uci": 112559,
-    "drugrev": 250077
+    "uci": 112552,
+    "drugrev": 250066
   },
   "rating_conflicts_within_source": {
-    "uci": 6,
-    "drugrev": 26
+    "uci": 10,
+    "drugrev": 31
   },
-  "cross_source_matches": 93517,
+  "cross_source_matches": 106854,
   "truncation_on_matched_pairs": {
-    "pairs": 93517,
-    "truncated_rate": 0.3482,
-    "lost_over_half_rate": 0.2649,
-    "identical_length_rate": 0.2215,
-    "heuristic_precision": 0.4642,
-    "heuristic_recall": 0.1754
+    "pairs": 106854,
+    "truncated_rate": 0.3463,
+    "lost_over_half_rate": 0.2619,
+    "identical_length_rate": 0.1923,
+    "heuristic_precision": 0.4581,
+    "heuristic_recall": 0.1719
   },
-  "dropped_review_id_collisions": 475,
-  "dropped_short_reviews": 4782,
-  "rows_final": 263862,
+  "dropped_review_id_collisions": 629,
+  "dropped_short_reviews": 5112,
+  "rows_final": 249449,
+  "residual_near_duplicates": {
+    "rows": 1863,
+    "groups": 900
+  },
   "rows_final_by_source": {
-    "drugrev": 152106,
-    "both": 93222,
-    "uci": 18534
+    "drugrev": 137697,
+    "both": 106720,
+    "uci": 5032
   },
-  "possibly_truncated": 152106,
-  "with_duration": 143046,
-  "unique_drugs": 3613,
+  "possibly_truncated": 137697,
+  "with_duration": 142656,
+  "unique_drugs": 3595,
   "date_range": [
     "2008-02-24",
     "2023-08-07"
   ],
   "rating_counts": {
-    "1": 53632,
-    "2": 13681,
-    "3": 11753,
-    "4": 8312,
-    "5": 13350,
-    "6": 9878,
-    "7": 13870,
-    "8": 26935,
-    "9": 37205,
-    "10": 75246
+    "1": 51667,
+    "2": 13070,
+    "3": 11173,
+    "4": 7894,
+    "5": 12592,
+    "6": 9277,
+    "7": 12970,
+    "8": 25241,
+    "9": 34753,
+    "10": 70812
   },
   "meta": {
     "config": "configs/data.yaml",
-    "git_sha": "c519c29",
-    "built_utc": "2026-11-05T03:36:27+00:00",
+    "git_sha": "bc2b2b8-dirty",
+    "built_utc": "2026-12-06T17:44:43+00:00",
     "output": "data/interim/reviews.parquet"
   }
 }

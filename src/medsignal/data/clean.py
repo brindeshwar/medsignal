@@ -48,8 +48,20 @@ def clean_text(raw: object) -> str:
 
 
 def normalize_for_matching(text: str) -> str:
-    """Lower-cased, whitespace-collapsed form used only for duplicate detection."""
+    """Lower-cased, whitespace-collapsed form; input to the stable ``review_id``."""
     return _WS.sub(" ", text).strip().lower()
+
+
+_NON_ALNUM = re.compile(r"[\W_]+")
+
+
+def match_key(text: str) -> str:
+    """Letters and digits only, lower-cased: the key for duplicate detection.
+
+    DrugRev drops some punctuation that the UCI scrape keeps (e.g. commas, quotes), so keys that
+    keep punctuation miss real duplicates (ADR-0023).
+    """
+    return _NON_ALNUM.sub("", text.lower())
 
 
 def clean_condition(raw: object) -> str | None:

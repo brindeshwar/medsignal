@@ -5,9 +5,11 @@ Usage:
 
 Model choice is by rule, from saved reports: span model = seed with the best CADEC **dev** relaxed
 F1; review model = seed with the best held-out silver agreement (discontinued macro-F1); ties go to
-the lowest seed. Reviews are processed in chunks written as parquet parts (resumable: existing parts
-are skipped), then merged into ``data/processed/student/mentions.parquet`` (one row per ADE mention)
-and ``review_labels.parquet`` (one row per review).
+the lowest seed. Reviews are processed in chunks written as parquet parts. Resumable by review ID:
+reviews already present in a finished part are skipped, so the run also survives changes to the
+review table (only new reviews are processed; parts of reviews no longer in the table are ignored).
+Merged into ``data/processed/student/mentions.parquet`` (one row per ADE mention) and
+``review_labels.parquet`` (one row per review).
 """
 
 from __future__ import annotations
@@ -47,6 +49,25 @@ def _reports(report_dir: Path, prefix: str) -> dict[int, dict[str, Any]]:
         r = json.loads(p.read_text(encoding="utf-8"))
         out[int(r["seed"])] = r
     return out
+
+
+def finished_parts(parts: Path) -> list[Path]:
+    """Finished chunks: a ``.reviews.parquet`` file is written last, so it marks a complete part."""
+    return sorted(parts.glob("part-*.reviews.parquet"))
+
+
+def next_part_index(done: list[Path]) -> int:
+    return 1 + max((int(p.name.split(".")[0].split("-")[1]) for p in done), default=-1)
+
+
+def current_results(
+    labels: pd.DataFrame, mentions: pd.DataFrame, review_ids: pd.Series
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Keep results for reviews in the current table; one label row per review (latest part)."""
+    keep = set(review_ids)
+    labels = labels[labels["review_id"].isin(keep)].drop_duplicates("review_id", keep="last")
+    mentions = mentions[mentions["review_id"].isin(keep)].drop_duplicates()
+    return labels.reset_index(drop=True), mentions.reset_index(drop=True)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,16 +119,17 @@ def main(argv: list[str] | None = None) -> int:
     parts = out_dir / ("parts" if not args.limit else f"parts_smoke{args.limit}")
     parts.mkdir(parents=True, exist_ok=True)
     chunk = int(inf["chunk_size"])
+    done = finished_parts(parts)
+    done_ids: set[str] = set()
+    for p in done:
+        done_ids.update(pd.read_parquet(p, columns=["review_id"])["review_id"])
+    todo = reviews[~reviews["review_id"].isin(done_ids)]
+    first = next_part_index(done)
+    log.info("%s reviews already processed, %s to do", len(reviews) - len(todo), len(todo))
     t0 = time.perf_counter()
-    for start in range(0, len(reviews), chunk):
-        part = parts / f"part-{start // chunk:04d}"
-        df = reviews.iloc[start : start + chunk]
-        done_path = part.with_suffix(".reviews.parquet")
-        if done_path.exists():
-            done_ids = pd.read_parquet(done_path, columns=["review_id"])["review_id"]
-            if done_ids.tolist() != df["review_id"].tolist():
-                raise RuntimeError(f"{done_path} does not match chunk {start}; delete it and rerun")
-            continue
+    for k, start in enumerate(range(0, len(todo), chunk)):
+        part = parts / f"part-{first + k:04d}"
+        df = todo.iloc[start : start + chunk]
         texts = df["text"].tolist()
         spans, _ = predict_spans(
             span_model, tok, texts, int(inf["max_length"]), int(inf["batch_size"])
@@ -128,15 +150,16 @@ def main(argv: list[str] | None = None) -> int:
             part.with_suffix(".mentions.parquet"), index=False
         )
         pd.DataFrame(labels).to_parquet(part.with_suffix(".reviews.parquet"), index=False)
-        done = min(start + chunk, len(reviews))
-        log.info("%s/%s reviews (%.0f/s)", done, len(reviews), done / (time.perf_counter() - t0))
+        n = min(start + chunk, len(todo))
+        log.info("%s/%s reviews (%.0f/s)", n, len(todo), n / (time.perf_counter() - t0))
 
+    done = finished_parts(parts)
+    labels = pd.concat([pd.read_parquet(p) for p in done], ignore_index=True)
     mentions = pd.concat(
-        [pd.read_parquet(p) for p in sorted(parts.glob("*.mentions.parquet"))], ignore_index=True
+        [pd.read_parquet(str(p).replace(".reviews.", ".mentions.")) for p in done],
+        ignore_index=True,
     )
-    labels = pd.concat(
-        [pd.read_parquet(p) for p in sorted(parts.glob("*.reviews.parquet"))], ignore_index=True
-    )
+    labels, mentions = current_results(labels, mentions, reviews["review_id"])
     meta_cols = reviews.drop(columns=["text"])
     mentions = mentions.merge(meta_cols, on="review_id", how="left")
     labels = labels.merge(meta_cols, on="review_id", how="left")

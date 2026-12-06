@@ -18,7 +18,7 @@ from typing import Any
 
 import pandas as pd
 
-from medsignal.data.clean import load_drugrev, load_uci, truncated_name_map
+from medsignal.data.clean import load_drugrev, load_uci, match_key, truncated_name_map
 from medsignal.data.dedup import dedup_within, merge_sources
 from medsignal.utils import PROJECT_ROOT, git_sha, load_config
 
@@ -62,6 +62,19 @@ def truncation_heuristic_quality(pairs: pd.DataFrame, threshold: float = 0.9) ->
     }
 
 
+def residual_near_duplicates(df: pd.DataFrame, prefix_chars: int = 40) -> dict[str, int]:
+    """Rows that still share date + rating + text prefix after de-duplication (audit only).
+
+    Mostly the same DrugRev review scraped twice with different truncation; left in place because a
+    shared opening sentence on the same day is not proof of a duplicate.
+    """
+    key = df["text"].map(match_key)
+    long = key.str.len() >= prefix_chars
+    k = pd.DataFrame({"d": df["date"], "r": df["rating"], "p": key.str[:prefix_chars]})[long]
+    dup = k.duplicated(keep=False)
+    return {"rows": int(dup.sum()), "groups": int(k[dup].drop_duplicates().shape[0])}
+
+
 def build(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Run load -> clean -> de-dup -> merge -> filter; return table and report."""
     raw = PROJECT_ROOT / cfg["paths"]["raw"]
@@ -102,6 +115,7 @@ def build(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]]:
     merged = merged.reset_index(drop=True)
 
     report["rows_final"] = len(merged)
+    report["residual_near_duplicates"] = residual_near_duplicates(merged)
     report["rows_final_by_source"] = merged["source"].value_counts().to_dict()
     report["possibly_truncated"] = int(merged["possibly_truncated"].sum())
     report["with_duration"] = int(merged["duration"].notna().sum())
