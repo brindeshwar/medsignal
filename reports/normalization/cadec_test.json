@@ -1,0 +1,64 @@
+{
+  "split": "test",
+  "vocab_pts": 6328,
+  "mentions": 4358,
+  "unique_codes": 592,
+  "exact_name_match_rate": 0.1788,
+  "prior_weight": 0.0,
+  "prior_weight_grid_dev_f1": {
+    "0.0": 0.6892,
+    "0.02": 0.6818,
+    "0.05": 0.6818,
+    "0.1": 0.6703,
+    "0.15": 0.6728,
+    "0.2": 0.6697,
+    "0.3": 0.6585
+  },
+  "systems": {
+    "string": {
+      "precision": 0.9942,
+      "recall": 0.3513,
+      "f1": 0.5191,
+      "n": 4358,
+      "f1_lo": 0.5054,
+      "f1_hi": 0.5332,
+      "n_boot": 1000,
+      "predicted_clusters": 2314
+    },
+    "exact": {
+      "precision": 0.9942,
+      "recall": 0.3513,
+      "f1": 0.5191,
+      "n": 4358,
+      "f1_lo": 0.5054,
+      "f1_hi": 0.5332,
+      "n_boot": 1000,
+      "predicted_clusters": 2314
+    },
+    "sapbert": {
+      "precision": 0.6355,
+      "recall": 0.6305,
+      "f1": 0.633,
+      "n": 4358,
+      "f1_lo": 0.6232,
+      "f1_hi": 0.6427,
+      "n_boot": 1000,
+      "predicted_clusters": 713
+    },
+    "sapbert_prior": {
+      "precision": 0.6355,
+      "recall": 0.6305,
+      "f1": 0.633,
+      "n": 4358,
+      "f1_lo": 0.6232,
+      "f1_hi": 0.6427,
+      "n_boot": 1000,
+      "predicted_clusters": 713
+    }
+  },
+  "meta": {
+    "model": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+    "git_sha": "e4da226",
+    "built_utc": "2026-12-06T18:04:19+00:00"
+  }
+}
