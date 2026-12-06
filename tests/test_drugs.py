@@ -3,14 +3,20 @@ from pathlib import Path
 
 import httpx
 
-from medsignal.signals.drugs import RxNavClient, ingredient_key, review_ingredient
+from medsignal.signals.drugs import RxNavClient, ingredient_key, lookup_names, review_ingredient
 
 
 def _transport() -> httpx.MockTransport:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith("/rxcui.json"):
-            ids = {"Ambien": ["131725"]}.get(request.url.params["name"])
+            ids = {"Ambien": ["131725"], "Alprazolam": ["596"]}.get(request.url.params["name"])
             return httpx.Response(200, json={"idGroup": {"rxnormId": ids} if ids else {}})
+        if request.url.path.endswith("/131725/properties.json"):
+            return httpx.Response(200, json={"properties": {"name": "Ambien", "tty": "BN"}})
+        if request.url.path.endswith("/596/properties.json"):
+            return httpx.Response(200, json={"properties": {"name": "alprazolam", "tty": "IN"}})
+        if request.url.path.endswith("/596/related.json"):
+            raise AssertionError("an ingredient concept must not look up related concepts")
         if request.url.path.endswith("/131725/related.json"):
             return httpx.Response(
                 200,
@@ -32,7 +38,8 @@ def test_rxnav_resolves_brand_and_caches(tmp_path: Path) -> None:
     c = RxNavClient(tmp_path, min_interval_s=0.0, transport=_transport())
     cui = c.rxcui("Ambien")
     assert cui == "131725"
-    assert c.ingredients(cui) == (["zolpidem"], None)
+    assert c.ingredients(cui) == ["zolpidem"]
+    assert c.ingredients("596") == ["alprazolam"]  # not its combination products
     assert c.rxcui("NotADrug") is None
     calls = c.live_calls
     c.rxcui("Ambien")  # second lookup comes from the disk cache
@@ -40,13 +47,17 @@ def test_rxnav_resolves_brand_and_caches(tmp_path: Path) -> None:
     assert all(json.loads(p.read_text())["path"] for p in tmp_path.glob("*.json"))
 
 
-def test_ingredient_key_prefers_multi_ingredient_name() -> None:
-    assert ingredient_key(["zolpidem"], None) == "zolpidem"
-    assert ingredient_key(["b", "A"], None) == "a / b"
-    assert ingredient_key(["x", "y"], "Ethinyl Estradiol / Norgestimate") == (
-        "ethinyl estradiol / norgestimate"
+def test_ingredient_key_and_lookup_names() -> None:
+    assert ingredient_key(["zolpidem"]) == "zolpidem"
+    assert (
+        ingredient_key(["Norgestimate", "ethinyl estradiol"]) == "ethinyl estradiol / norgestimate"
     )
-    assert ingredient_key([], None) is None
+    assert ingredient_key([]) is None
+    assert lookup_names("Abiraterone for Prostate Cancer") == [
+        "Abiraterone for Prostate Cancer",
+        "Abiraterone",
+    ]
+    assert lookup_names("Ambien") == ["Ambien"]
 
 
 def test_review_ingredient_requires_agreement() -> None:

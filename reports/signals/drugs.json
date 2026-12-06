@@ -1,0 +1,20 @@
+{
+  "names": 4343,
+  "names_resolved": 3058,
+  "ingredient_keys": 1519,
+  "reviews": 249449,
+  "reviews_resolved": 244904,
+  "reviews_by_number_of_distinct_keys": {
+    "0": 4173,
+    "1": 244904,
+    "2": 368,
+    "3": 3,
+    "4": 1
+  },
+  "live_rxnav_calls": 0,
+  "meta": {
+    "config": "configs/signals.yaml",
+    "git_sha": "b0cdf22-dirty",
+    "built_utc": "2026-12-06T19:10:15+00:00"
+  }
+}

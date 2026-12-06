@@ -6,8 +6,8 @@ Usage:
 Why not the drug groups used for splits: those are built from names that co-occur on a review, and
 co-listing chains unrelated drugs (Zoloft and Ativan end up in one group). That is harmless, even
 conservative, for leakage-free splits, but wrong for "which drug is this review about".
-RxNorm maps brands and generics to ingredients ("Ambien" -> zolpidem). Combination products map to
-their multi-ingredient concept ("Ethinyl estradiol / norgestimate"). Free public API, no key; only
+RxNorm maps brands and generics to ingredients ("Ambien" -> zolpidem); combination products get
+all their ingredients ("ethinyl estradiol / norgestimate"). Free public API, no key; only
 drug names are sent. Responses are cached on disk (ADR-0025).
 """
 
@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import logging
+import re
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -80,40 +81,50 @@ class RxNavClient:
         found = ids.get("rxnormId") or []
         return str(found[0]) if found else None
 
-    def ingredients(self, rxcui: str) -> tuple[list[str], str | None]:
-        """(single ingredients, multi-ingredient name or None) related to a concept."""
+    def ingredients(self, rxcui: str) -> list[str]:
+        """Active ingredient names of a concept.
+
+        An ingredient concept (tty IN) is its own answer. For anything else (brand, pack, multi-
+        ingredient concept) the related single ingredients are used. Related *multi*-ingredient
+        concepts are deliberately not used: for an ingredient they list every combination product
+        containing it (alprazolam -> alprazolam / sulpiride), which mislabelled single-drug names.
+        """
+        props = self.get(f"/rxcui/{rxcui}/properties.json", {}).get("properties") or {}
+        if props.get("tty") == "IN":
+            return [str(props["name"])]
         groups = (
-            self.get(f"/rxcui/{rxcui}/related.json", {"tty": "IN MIN"})
+            self.get(f"/rxcui/{rxcui}/related.json", {"tty": "IN"})
             .get("relatedGroup", {})
             .get("conceptGroup", [])
         )
-        names: dict[str, list[str]] = {"IN": [], "MIN": []}
-        for g in groups:
-            for c in g.get("conceptProperties") or []:
-                names[g["tty"]].append(c["name"])
-        mins = sorted(set(names["MIN"]))
-        return sorted(set(names["IN"])), (mins[0] if len(mins) == 1 else None)
+        return sorted({c["name"] for g in groups for c in g.get("conceptProperties") or []})
 
 
-def ingredient_key(ins: list[str], min_name: str | None) -> str | None:
-    """One key per active-ingredient set: the MIN name for combinations, else the IN names."""
-    if min_name:
-        return min_name.lower()
-    return " / ".join(sorted(i.lower() for i in ins)) or None
+_FOR_SUFFIX = re.compile(r"\s+for\s+.+$", re.IGNORECASE)
+
+
+def lookup_names(name: str) -> list[str]:
+    """Names to try in order: as given, then without DrugRev's " for <condition>" suffix."""
+    stripped = _FOR_SUFFIX.sub("", name).strip()
+    return [name] if stripped in ("", name) else [name, stripped]
+
+
+def ingredient_key(ins: list[str]) -> str | None:
+    """One key per active-ingredient set (lower-case, sorted, " / "-joined)."""
+    return " / ".join(sorted({i.lower() for i in ins})) or None
 
 
 def resolve_names(client: RxNavClient, names: list[str]) -> pd.DataFrame:
     rows = []
     for i, name in enumerate(names, 1):
-        cui = client.rxcui(name)
-        ins, mn = client.ingredients(cui) if cui else ([], None)
+        cui = None
+        for candidate in lookup_names(name):
+            cui = client.rxcui(candidate)
+            if cui:
+                break
+        ins = client.ingredients(cui) if cui else []
         rows.append(
-            {
-                "name": name,
-                "rxcui": cui,
-                "ingredients": ins,
-                "ingredient_key": ingredient_key(ins, mn),
-            }
+            {"name": name, "rxcui": cui, "ingredients": ins, "ingredient_key": ingredient_key(ins)}
         )
         if i % 500 == 0:
             log.info("%s/%s names", i, len(names))
@@ -122,7 +133,7 @@ def resolve_names(client: RxNavClient, names: list[str]) -> pd.DataFrame:
 
 def review_ingredient(aliases: list[str], key_by_name: dict[str, str | None]) -> str | None:
     """The review's ingredient key if its resolved aliases agree on exactly one, else None."""
-    keys = {key_by_name.get(a) for a in aliases} - {None}
+    keys = {k for a in aliases if isinstance(k := key_by_name.get(a), str)}
     return next(iter(keys)) if len(keys) == 1 else None
 
 
@@ -145,7 +156,10 @@ def main(argv: list[str] | None = None) -> int:
     table = resolve_names(client, names)
     key_by_name = dict(zip(table["name"], table["ingredient_key"], strict=True))
     reviews["ingredient_key"] = [review_ingredient(a, key_by_name) for a in reviews["drug_aliases"]]
-    n_keys = Counter(len({key_by_name.get(x) for x in a} - {None}) for a in reviews["drug_aliases"])
+    n_keys = Counter(
+        len({k for x in a if isinstance(k := key_by_name.get(x), str)})
+        for a in reviews["drug_aliases"]
+    )
 
     out = PROJECT_ROOT / d["out"]
     out.parent.mkdir(parents=True, exist_ok=True)
