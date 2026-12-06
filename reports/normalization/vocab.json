@@ -1,0 +1,12 @@
+{
+  "pts": 6328,
+  "in_global_top_list": 999,
+  "classes_queried": 200,
+  "faers_reports_total": 21054159,
+  "live_openfda_calls": 200,
+  "meta": {
+    "config": "configs/normalization.yaml",
+    "git_sha": "e4da226",
+    "built_utc": "2026-12-06T17:51:41+00:00"
+  }
+}

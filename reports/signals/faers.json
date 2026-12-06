@@ -1,0 +1,14 @@
+{
+  "ingredients": 370,
+  "ingredients_found_in_faers": 362,
+  "pts_with_totals": 9173,
+  "pts_without_totals": [],
+  "faers_reports_total": 21054159,
+  "openfda_last_updated": "2026-10-28",
+  "live_openfda_calls": 455,
+  "meta": {
+    "config": "configs/signals.yaml",
+    "git_sha": "2d65c6f",
+    "built_utc": "2026-12-06T21:26:44+00:00"
+  }
+}

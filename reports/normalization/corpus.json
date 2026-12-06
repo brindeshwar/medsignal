@@ -1,0 +1,38 @@
+{
+  "mentions": 498197,
+  "generic_mentions_dropped": 1821,
+  "unique_strings": 170416,
+  "strings_changed_by_rewrite": 3938,
+  "distinct_pts": 4355,
+  "top_pts": {
+    "NAUSEA": 20288,
+    "FATIGUE": 15681,
+    "WEIGHT INCREASED": 13567,
+    "HEADACHE": 12208,
+    "MUSCLE CRAMP": 12028,
+    "ANXIETY": 10919,
+    "DIZZINESS": 10790,
+    "PAIN": 9644,
+    "MOOD SWINGS": 9555,
+    "STOMACH DISCOMFORT": 6582,
+    "DEPRESSED MOOD": 5516,
+    "DIARRHOEA": 5380,
+    "PRURITUS": 5268,
+    "INSOMNIA": 5183,
+    "VOMITING": 4402,
+    "DECREASED APPETITE": 4350,
+    "HAEMORRHAGE": 4223,
+    "DEPRESSION": 4219,
+    "SOMNOLENCE": 4194,
+    "ACNE": 3993,
+    "BURNING SENSATION": 3931,
+    "VAGINAL HAEMORRHAGE": 3897,
+    "ABDOMINAL DISTENSION": 3874,
+    "ABDOMINAL PAIN": 3793,
+    "DRY MOUTH": 3741
+  },
+  "meta": {
+    "git_sha": "47b967a",
+    "built_utc": "2026-12-06T21:42:01+00:00"
+  }
+}

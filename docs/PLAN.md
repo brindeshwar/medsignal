@@ -83,13 +83,13 @@ drug labels, shipped as an evidence explorer with open models and an honest writ
 
 ## Phase 4: Normalisation & signal detection  (~1.5 weeks; GPU 4-8 h; owner 2-3 h)
 
-- [ ] Target vocabulary: MedDRA PTs as they appear in FAERS reactions (see ADR-0007)
-- [ ] Candidate retrieval (SapBERT embeddings + lexical/synonym match) → cross-encoder rerank → LLM verify for low-confidence
-- [ ] Evaluate on 100-200 owner-checked mentions: Acc@1, Acc@5
-- [ ] openFDA: per-drug FAERS reaction counts; label `adverse_reactions` text (cached locally)
-- [ ] Disproportionality (PRR, ROR with 95% CI) on review data; compare with FAERS; flag "frequent in reviews, absent from label"
+- [x] Target vocabulary: MedDRA PTs as they appear in FAERS reactions (see ADR-0007; 6,328 PTs, ADR-0024)
+- [x] Candidate retrieval (SapBERT embeddings + lexical/synonym match) → cross-encoder rerank → LLM verify for low-confidence (as built: exact match + SapBERT + LLM rewrite of low-confidence mentions; no cross-encoder, ADR-0024)
+- [ ] Evaluate on 100-200 owner-checked mentions: Acc@1, Acc@5 (replaced for now by B-cubed F1 against CADEC expert codes, ADR-0024; licensed MedDRA check optional later)
+- [x] openFDA: per-drug FAERS reaction counts; label `adverse_reactions` text (cached locally)
+- [x] Disproportionality (PRR, ROR with 95% CI) on review data; compare with FAERS; flag "frequent in reviews, absent from label" (ADR-0026)
 - [ ] Discontinuation-reason profiles per drug and per drug class
-- [ ] Case-study validation: reproduce known findings (e.g. zolpidem amnesia, Borchert et al. 2019)
+- [x] Case-study validation: reproduce known findings (e.g. zolpidem amnesia, Borchert et al. 2019)
 
 **Acceptance:** signal tables + one validated case study; method limitations documented.
 

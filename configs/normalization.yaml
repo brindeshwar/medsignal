@@ -1,0 +1,41 @@
+# Phase 4: mention -> MedDRA Preferred Term normalisation (ADR-0007, ADR-0024).
+seed: 11
+
+openfda:
+  base_url: https://api.fda.gov
+  cache_dir: data/raw/openfda/cache      # every response cached; git-ignored
+  min_interval_s: 0.3                    # no-key limit is 240 requests/minute
+
+vocab:
+  # MedDRA PT names as they occur in FAERS reaction fields. openFDA returns at most ~1000 terms per
+  # count query, so the vocabulary is the union of the global top list and the top list within
+  # each of the most-reported established pharmacologic classes (EPC).
+  n_classes: 200
+  out: data/processed/normalization/pt_vocab.parquet
+  report: reports/normalization/vocab.json
+
+linker:
+  model: cambridgeltl/SapBERT-from-PubMedBERT-fulltext
+  max_length: 25
+  batch_size: 256
+  k: 5
+  prior_weights: [0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3]
+
+evaluation:
+  external_config: configs/external.yaml   # CADEC root + committed dev/test split
+  n_boot: 1000
+  report_dir: reports/normalization
+
+rewrite:
+  enabled: true
+  model: gemma4:e4b-it-q4_K_M               # the Phase 2 teacher (ADR-0019)
+  cache: data/processed/normalization/rewrite_cache.jsonl
+  thresholds: [0.0, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.01]   # 0.0 = never rewrite, 1.01 = always
+
+corpus:
+  mentions: data/processed/student/mentions.parquet
+  out: data/processed/normalization/mentions_pt.parquet
+  report: reports/normalization/corpus.json
+  rewrite_min_count: 3          # LLM rewrite only for strings seen >= 3 times (67% of mentions)
+  # Phrases that name no specific event (ADR-0022): "side effects", "horrible side effects", ...
+  generic_pattern: '^(?:(?:the|any|all|some|many|no|bad|horrible|terrible|awful|severe|major|minor|serious|nasty|weird|strange|unpleasant|negative|lot of|lots of|a lot of|few|several|other|these|those|such|very|so|really|extreme|extremely|crazy|scary|annoying|unbearable|intolerable|common|usual|typical|initial|possible|potential|various|different|mild|horrendous|unwanted|undesirable)\s+)*(?:side[ -]?effects?|adverse (?:effects?|reactions?)|reactions?|symptoms?|problems?|issues?)$'
