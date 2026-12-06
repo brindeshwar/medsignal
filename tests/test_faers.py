@@ -28,6 +28,9 @@ def test_drug_search_keeps_case_of_exact_values() -> None:
     s = drug_search_exact(["ZOLPIDEM TARTRATE", "ZOLPIDEM"])
     field = "patient.drug.activesubstance.activesubstancename.exact"
     assert s == f'({field}:"ZOLPIDEM TARTRATE" OR {field}:"ZOLPIDEM")'
+    # backslash separating combination substances must be escaped inside the phrase
+    combo = drug_search_exact([f"SACUBITRIL{BS}VALSARTAN"])
+    assert combo == f'({field}:"SACUBITRIL{BS}{BS}VALSARTAN")'
 
 
 def test_pt_total_uses_word_search_for_caret_terms() -> None:
@@ -52,3 +55,4 @@ def test_pt_total_uses_word_search_for_caret_terms() -> None:
         "count",
         "patient.reaction.reactionmeddrapt:(ADDISON AND DISEASE)",
     )
+    assert pt_total(stub, "ADDISON'S DISEASE") == 1005  # type: ignore[arg-type]

@@ -78,7 +78,8 @@ def pt_total(client: OpenFDAClient, pt: str) -> int | None:
         counts = dict(client.count(EVENTS, PT_FIELD, search=search))
     except OpenFDAError:
         return None
-    return counts.get(pt)
+    # The vocabulary may spell the apostrophe as "'" while FAERS stores "^".
+    return counts.get(pt, counts.get(pt.replace("'", "^")))
 
 
 def drug_search_exact(values: list[str]) -> str:

@@ -29,3 +29,13 @@ inference:                    # full-corpus run (ADR-0022); seeds chosen by rule
   batch_size: 128
   chunk_size: 10000           # one parquet part per chunk (resumable)
   out_dir: data/processed/student
+
+publish:                      # model cards + Hugging Face Hub (medsignal.extraction.publish)
+  span_seed: 13               # same models as the full-corpus run (ADR-0022)
+  review_seed: 2026
+  span_repo: medsignal-ade-span-bioclinical-modernbert
+  review_repo: medsignal-review-labels-bioclinical-modernbert
+  license: cc-by-nc-4.0
+  license_name: CC BY-NC 4.0
+  teacher: gemma4:e4b-it-q4_K_M
+  project_url: https://github.com/brindeshwar/medsignal

@@ -115,7 +115,9 @@ def quote(term: str, upper: bool = True) -> str:
     pharmacologic classes are not (e.g. "Serotonin Reuptake Inhibitor [EPC]"), so pass
     ``upper=False`` for those.
     """
-    t = term.replace('"', "")
+    # A backslash inside a quoted phrase is an escape character: FAERS combination values such as
+    # "SACUBITRIL\VALSARTAN" match nothing unless it is doubled.
+    t = term.replace('"', "").replace("\\", "\\\\")
     return '"' + (t.upper() if upper else t) + '"'
 
 
