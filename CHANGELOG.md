@@ -14,9 +14,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 ### Added (Phase 1)
 - `medsignal.data.download`: config-driven dataset download with pinned SHA-256 checksums and manifests (DrugRev, Druglib; manual-source checks for UCI Drugs.com and WebMD).
 - ADR-0011: merged UCI Drugs.com + DrugRev corpus (UCI #462 withdrawn).
-- `medsignal.data.build`: cleaning, within-source de-duplication, UCI↔DrugRev matching (prefers UCI full text), stable `review_id`s → `data/interim/reviews.parquet` (263,862 reviews) + build report.
+- `medsignal.data.build`: cleaning, within-source de-duplication, UCI↔DrugRev matching (prefers UCI full text), stable `review_id`s → `data/interim/reviews.parquet` (249,449 reviews after the ADR-0023 fix; 263,862 before) + build report.
 - ADR-0012: all DrugRev-only rows flagged `possibly_truncated` (row-level detection measured as unreliable).
-- Review-level student + full-corpus inference (ADR-0022): `extraction.review_heads` (discontinued / effectiveness / stop reasons, one 17-output classifier), `extraction.infer` (rule-based seed choice, resumable chunks with ID verification) -> 523,161 mentions in 263,862 reviews.
+- Review-level student + full-corpus inference (ADR-0022): `extraction.review_heads` (discontinued / effectiveness / stop reasons, one 17-output classifier), `extraction.infer` (rule-based seed choice, resumable by review ID) -> 498,197 mentions in 249,449 reviews (523,161 in 263,862 before the ADR-0023 fix).
 - Phase 3 encoder student (ADR-0021): `extraction.bio` (span/BIO conversion), `extraction.train` (BioClinical ModernBERT token classifier, 3 seeds, CADEC eval), `extraction.gliner_score` + `scripts/gliner_predict.py` (zero-shot GLiNER-BioMed in an isolated venv), `extraction.report` (comparison table). CADEC test relaxed F1: student 0.795 ± 0.003, teacher 0.806, GLiNER 0.766.
 - Phase 2 LLM teacher: `labeling.benchmark` (CADEC strict/relaxed span F1, bootstrap CIs, paired comparisons), prompt v2 / guideline + schema v1.1 (ADR-0019), teacher gemma4:e4b; CADEC test relaxed F1 0.806. `labeling.silver`: 10K silver labels with provenance (ADR-0020); robust retries for Ollama server errors.
 - External expert gold (ADR-0018): CADEC v2 download (checksum-pinned), loader with discontinuous spans and multi-code MedDRA parsing, fixed dev/test split; `evaluation.spans` strict/relaxed span P/R/F1; PsyTAR as manual source.
@@ -30,6 +30,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ### Changed
 - All caches and local tools kept inside the project folder (uv `cache-dir`, `HF_HOME`, Ollama paths); owner checklist in `docs/SETUP.md`.
+
+### Fixed
+- Duplicate detection ignored punctuation differences between UCI and DrugRev, leaving ~13K cross-source duplicates and ~2K test reviews with a copy in train. Keys now use letters and digits only (ADR-0023); corpus, splits, Phase 1 baselines and full-corpus outputs regenerated.
 
 ### Removed
 - Legacy DistilBERT sentiment code, report and figures (preserved at tag `v0-minor-project`). The legacy confusion matrix was simulated, not measured, and is withdrawn.

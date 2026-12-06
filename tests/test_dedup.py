@@ -92,3 +92,41 @@ def test_review_id_is_stable() -> None:
 def test_terminal_punctuation_heuristic() -> None:
     assert ends_without_terminal_punctuation("and then I")
     assert not ends_without_terminal_punctuation("It worked.")
+
+
+def test_punctuation_differences_still_match_across_sources() -> None:
+    # DrugRev drops commas/quotes that the UCI scrape keeps (real case: Orlistat, 2008-02-24).
+    uci_text = 'Xenical really helped me, but some of the "bowel problems" I had made it marginal.'
+    dr_text = "Xenical really helped me but some of the bowel problems I had made it marginal."
+    uci = dedup_within(_rows("uci", [("Orlistat", uci_text, 7, D1)]))
+    dr = dedup_within(_rows("drugrev", [("Xenical", dr_text, 7, D1)]))
+    merged, pairs = merge_sources(uci, dr)
+    assert len(pairs) == 1
+    assert len(merged) == 1
+    assert merged.iloc[0]["drug_aliases"] == ["Orlistat", "Xenical"]
+
+
+def test_dedup_within_ignores_punctuation_only_differences() -> None:
+    df = _rows(
+        "drugrev",
+        [("A", "Great drug, no side effects!", 9, D1), ("B", "Great drug no side effects", 9, D1)],
+    )
+    assert len(dedup_within(df)) == 1
+
+
+def test_uci_review_absorbs_every_matching_drugrev_copy() -> None:
+    uci = dedup_within(_rows("uci", [("Zoloft", LONG, 2, D1)]))
+    dr = dedup_within(
+        _rows(
+            "drugrev", [("Zoloft", LONG[:50], 2, D1), ("Sertraline", LONG[:60] + " Other", 2, D1)]
+        )
+    )
+    merged, pairs = merge_sources(uci, dr)
+    assert len(merged) == 1
+    assert len(pairs) == 1  # one-to-one pairs are what the truncation statistics use
+    assert merged.iloc[0]["drug_aliases"] == ["Sertraline", "Zoloft"]
+
+
+def test_review_id_unchanged_for_whitespace_only_normalisation() -> None:
+    out = dedup_within(_rows("uci", [("X", "  Works   well. ", 9, D1)]))
+    assert out.iloc[0]["norm"] == "works well."

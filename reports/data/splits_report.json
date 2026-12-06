@@ -1,56 +1,56 @@
 {
-  "rows": 263862,
+  "rows": 249449,
   "counts": {
-    "train": 189938,
-    "val": 23743,
-    "test": 23743,
-    "drug_holdout": 26438
+    "train": 179507,
+    "val": 22438,
+    "test": 22438,
+    "drug_holdout": 25066
   },
-  "drug_groups": 1592,
-  "drug_groups_held_out": 197,
-  "largest_drug_group_share": 0.041,
+  "drug_groups": 1570,
+  "drug_groups_held_out": 214,
+  "largest_drug_group_share": 0.0412,
   "sentiment_share_by_split": {
     "train": {
-      "pos": 0.5803,
-      "neg": 0.3317,
-      "neu": 0.088
+      "pos": 0.5769,
+      "neg": 0.3359,
+      "neu": 0.0872
     },
     "val": {
-      "pos": 0.5803,
-      "neg": 0.3316,
-      "neu": 0.0881
+      "pos": 0.5769,
+      "neg": 0.3359,
+      "neu": 0.0872
     },
     "test": {
-      "pos": 0.5803,
-      "neg": 0.3316,
-      "neu": 0.0881
+      "pos": 0.5769,
+      "neg": 0.3359,
+      "neu": 0.0872
     },
     "drug_holdout": {
-      "pos": 0.5856,
-      "neg": 0.3266,
-      "neu": 0.0879
+      "pos": 0.5717,
+      "neg": 0.3365,
+      "neu": 0.0918
     }
   },
   "source_share_by_split": {
     "train": {
-      "drugrev": 0.5722,
-      "both": 0.3575,
-      "uci": 0.0703
+      "drugrev": 0.5529,
+      "both": 0.4277,
+      "uci": 0.0194
     },
     "val": {
-      "drugrev": 0.5722,
-      "both": 0.3575,
-      "uci": 0.0703
+      "drugrev": 0.5529,
+      "both": 0.4277,
+      "uci": 0.0194
     },
     "test": {
-      "drugrev": 0.5722,
-      "both": 0.3575,
-      "uci": 0.0703
+      "drugrev": 0.5529,
+      "both": 0.4277,
+      "uci": 0.0194
     },
     "drug_holdout": {
-      "drugrev": 0.6147,
-      "both": 0.3154,
-      "uci": 0.0699
+      "drugrev": 0.5441,
+      "both": 0.429,
+      "uci": 0.0269
     }
   },
   "leakage": {
@@ -60,7 +60,7 @@
   "meta": {
     "config": "configs/data.yaml",
     "seed": 42,
-    "git_sha": "303c731",
-    "built_utc": "2026-10-13T07:13:26+00:00"
+    "git_sha": "bc2b2b8-dirty",
+    "built_utc": "2026-12-06T17:38:33+00:00"
   }
 }

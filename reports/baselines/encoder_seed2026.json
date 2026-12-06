@@ -1,99 +1,99 @@
 {
   "seed": 2026,
-  "train_reviews": 189938,
-  "train_seconds": 4365.5,
+  "train_reviews": 179507,
+  "train_seconds": 1604.9,
   "val": {
-    "n": 23743,
-    "macro_f1": 0.6537,
-    "accuracy": 0.8386,
-    "qwk": 0.7846,
+    "n": 22438,
+    "macro_f1": 0.6387,
+    "accuracy": 0.8352,
+    "qwk": 0.7827,
     "f1_per_class": {
-      "neg": 0.8308,
-      "neu": 0.2282,
-      "pos": 0.902
+      "neg": 0.8313,
+      "neu": 0.1858,
+      "pos": 0.899
     },
     "confusion_matrix": [
       [
-        6747,
-        182,
-        945
+        6400,
+        183,
+        954
       ],
       [
-        859,
-        314,
-        918
+        794,
+        237,
+        925
       ],
       [
-        763,
-        165,
-        12850
+        666,
+        175,
+        12104
       ]
     ],
-    "reviews_per_second": 109.2
+    "reviews_per_second": 328.3
   },
   "test": {
-    "n": 23743,
-    "macro_f1": 0.6463,
-    "accuracy": 0.8387,
-    "qwk": 0.7875,
+    "n": 22438,
+    "macro_f1": 0.6417,
+    "accuracy": 0.8362,
+    "qwk": 0.7831,
     "f1_per_class": {
-      "neg": 0.8312,
-      "neu": 0.2043,
-      "pos": 0.9034
+      "neg": 0.8326,
+      "neu": 0.1933,
+      "pos": 0.899
     },
     "confusion_matrix": [
       [
-        6799,
-        173,
-        902
+        6411,
+        167,
+        959
       ],
       [
-        909,
-        276,
-        906
+        789,
+        246,
+        921
       ],
       [
-        777,
-        162,
-        12839
+        663,
+        176,
+        12106
       ]
     ],
-    "reviews_per_second": 109.0
+    "reviews_per_second": 327.9
   },
   "drug_holdout": {
-    "n": 26438,
-    "macro_f1": 0.6119,
-    "accuracy": 0.8175,
-    "qwk": 0.7378,
+    "n": 25066,
+    "macro_f1": 0.6222,
+    "accuracy": 0.8226,
+    "qwk": 0.7614,
     "f1_per_class": {
-      "neg": 0.7999,
-      "neu": 0.1501,
-      "pos": 0.8857
+      "neg": 0.8174,
+      "neu": 0.1596,
+      "pos": 0.8895
     },
     "confusion_matrix": [
       [
-        7224,
-        111,
-        1299
+        7180,
+        148,
+        1107
       ],
       [
-        1056,
-        210,
+        1016,
+        228,
         1057
       ],
       [
-        1148,
-        155,
-        14178
+        937,
+        181,
+        13212
       ]
     ],
-    "reviews_per_second": 113.6
+    "reviews_per_second": 357.4
   },
-  "best_checkpoint": "checkpoint-5936",
+  "best_checkpoint": "checkpoint-5610",
   "meta": {
     "config": "configs/baselines.yaml",
     "model": "thomas-sounack/BioClinical-ModernBERT-base",
-    "git_sha": "8cb7fdf",
-    "built_utc": "2026-10-13T09:52:10+00:00"
+    "git_sha": "eff7251",
+    "built_utc": "2026-12-06T21:04:57+00:00"
   }
 }

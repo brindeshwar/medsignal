@@ -1,29 +1,29 @@
 {
-  "reviews": 263862,
+  "reviews": 249449,
   "by_source": {
-    "drugrev": 152106,
-    "both": 93222,
-    "uci": 18534
+    "drugrev": 137697,
+    "both": 106720,
+    "uci": 5032
   },
-  "unique_drug_names": 3613,
-  "drug_groups": 1592,
-  "conditions_known": 261195,
-  "unique_conditions": 4451,
+  "unique_drug_names": 3595,
+  "drug_groups": 1570,
+  "conditions_known": 246848,
+  "unique_conditions": 4170,
   "top_conditions": {
-    "Birth Control": 32366,
-    "Depression": 12228,
-    "Anxiety": 10017,
-    "Acne": 7377,
-    "Pain": 6700,
-    "Insomnia": 6245,
-    "Bipolar Disorder": 5796,
-    "Diabetes, Type 2": 4438,
-    "High Blood Pressure": 4302,
-    "ADHD": 4142,
-    "Emergency Contraception": 3621,
-    "Vaginal Yeast Infection": 3586,
-    "Anxiety and Stress": 2983,
-    "Major Depressive Disorder": 2823,
+    "Birth Control": 30916,
+    "Depression": 11564,
+    "Anxiety": 9449,
+    "Acne": 6922,
+    "Pain": 6426,
+    "Insomnia": 5972,
+    "Bipolar Disorder": 5457,
+    "Diabetes, Type 2": 4251,
+    "High Blood Pressure": 4140,
+    "ADHD": 3910,
+    "Vaginal Yeast Infection": 3512,
+    "Emergency Contraception": 3371,
+    "Anxiety and Stress": 2846,
+    "Major Depressive Disorder": 2701,
     "Weight Loss": 2630
   },
   "date_range": [
@@ -32,54 +32,54 @@
   ],
   "reviews_per_year_by_source": {
     "2008": {
-      "both": 2934,
-      "drugrev": 800,
-      "uci": 535
+      "both": 3272,
+      "drugrev": 442,
+      "uci": 195
     },
     "2009": {
-      "both": 6591,
-      "drugrev": 1955,
-      "uci": 1239
+      "both": 7492,
+      "drugrev": 1022,
+      "uci": 338
     },
     "2010": {
-      "both": 4741,
-      "drugrev": 1273,
-      "uci": 841
+      "both": 5389,
+      "drugrev": 610,
+      "uci": 193
     },
     "2011": {
-      "both": 6654,
-      "drugrev": 1706,
-      "uci": 1097
+      "both": 7480,
+      "drugrev": 839,
+      "uci": 270
     },
     "2012": {
-      "both": 5631,
-      "drugrev": 1686,
-      "uci": 1050
+      "both": 6476,
+      "drugrev": 805,
+      "uci": 205
     },
     "2013": {
-      "both": 6917,
-      "drugrev": 2291,
-      "uci": 1402
+      "both": 8025,
+      "drugrev": 1126,
+      "uci": 294
     },
     "2014": {
-      "both": 6909,
-      "drugrev": 2372,
-      "uci": 1415
+      "both": 7985,
+      "drugrev": 1229,
+      "uci": 339
     },
     "2015": {
-      "both": 15839,
-      "drugrev": 5393,
-      "uci": 3238
+      "both": 18163,
+      "drugrev": 2882,
+      "uci": 914
     },
     "2016": {
-      "both": 20508,
-      "drugrev": 7531,
-      "uci": 4291
+      "both": 23541,
+      "drugrev": 4247,
+      "uci": 1258
     },
     "2017": {
-      "both": 16498,
-      "drugrev": 6957,
-      "uci": 3426
+      "both": 18897,
+      "drugrev": 4355,
+      "uci": 1026
     },
     "2018": {
       "drugrev": 22609
@@ -97,76 +97,76 @@
       "drugrev": 14818
     },
     "2023": {
-      "drugrev": 9117
+      "drugrev": 9115
     }
   },
   "rating_share_by_source": {
     "both": {
-      "1": 0.1343,
-      "2": 0.0429,
-      "3": 0.0402,
-      "4": 0.0315,
-      "5": 0.0494,
-      "6": 0.039,
-      "7": 0.0591,
-      "8": 0.1183,
-      "9": 0.1709,
-      "10": 0.3144
+      "1": 0.1344,
+      "2": 0.0428,
+      "3": 0.0401,
+      "4": 0.0312,
+      "5": 0.0499,
+      "6": 0.0395,
+      "7": 0.0596,
+      "8": 0.1185,
+      "9": 0.1708,
+      "10": 0.3132
     },
     "drugrev": {
-      "1": 0.2538,
-      "2": 0.0584,
-      "3": 0.0479,
-      "4": 0.032,
-      "5": 0.0511,
-      "6": 0.0361,
-      "7": 0.0478,
-      "8": 0.0906,
-      "9": 0.1193,
-      "10": 0.263
+      "1": 0.2661,
+      "2": 0.0601,
+      "3": 0.0487,
+      "4": 0.0323,
+      "5": 0.051,
+      "6": 0.0355,
+      "7": 0.0463,
+      "8": 0.0878,
+      "9": 0.1139,
+      "10": 0.2583
     },
     "uci": {
-      "1": 0.1348,
-      "2": 0.0426,
-      "3": 0.0391,
-      "4": 0.0278,
-      "5": 0.0523,
-      "6": 0.0405,
-      "7": 0.0588,
-      "8": 0.1146,
-      "9": 0.1693,
-      "10": 0.3204
+      "1": 0.1345,
+      "2": 0.0439,
+      "3": 0.0366,
+      "4": 0.024,
+      "5": 0.0501,
+      "6": 0.0352,
+      "7": 0.0473,
+      "8": 0.0994,
+      "9": 0.1675,
+      "10": 0.3615
     }
   },
   "tokens": {
     "tokenizer": "thomas-sounack/BioClinical-ModernBERT-base",
-    "median": 84,
-    "p95": 192,
+    "median": 85,
+    "p95": 193,
     "p99": 231,
     "max": 2349,
-    "share_within_256": 0.997
+    "share_within_256": 0.9972
   },
   "duration_counts": {
-    "Taken for less than 1 month": 54743,
-    "Taken for 1 to 6 months": 40231,
-    "Taken for 6 months to 1 year": 13552,
-    "Taken for 1 to 2 years": 11732,
-    "Taken for 2 to 5 years": 11427,
-    "Taken for 5 to 10 years": 5733,
-    "Taken for 10 years or more": 5628
+    "Taken for less than 1 month": 54598,
+    "Taken for 1 to 6 months": 40109,
+    "Taken for 6 months to 1 year": 13525,
+    "Taken for 1 to 2 years": 11701,
+    "Taken for 2 to 5 years": 11400,
+    "Taken for 5 to 10 years": 5711,
+    "Taken for 10 years or more": 5612
   },
-  "duration_known_share": 0.5421,
-  "possibly_truncated_share": 0.5765,
+  "duration_known_share": 0.5719,
+  "possibly_truncated_share": 0.552,
   "split_counts": {
-    "train": 189938,
-    "val": 23743,
-    "test": 23743,
-    "drug_holdout": 26438
+    "train": 179507,
+    "val": 22438,
+    "test": 22438,
+    "drug_holdout": 25066
   },
   "max_length": 256,
   "meta": {
     "config": "configs/data.yaml",
-    "git_sha": "303c731",
-    "built_utc": "2026-10-13T07:13:35+00:00"
+    "git_sha": "bc2b2b8-dirty",
+    "built_utc": "2026-12-06T17:45:07+00:00"
   }
 }
