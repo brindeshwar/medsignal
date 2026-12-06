@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -61,7 +62,9 @@ class TermRewriter:
         default_factory=lambda: os.environ.get("OLLAMA_HOST", "http://localhost:11434")
     )
     seed: int = 7
-    timeout_s: float = 120.0
+    timeout_s: float = 300.0
+    # Ollama answers 500 while a model is (re)loading or GPU memory is contended; retry with waits.
+    backoff_s: tuple[float, ...] = (5.0, 30.0, 120.0)
     _cache: dict[str, str] = field(default_factory=dict, init=False)
 
     def __post_init__(self) -> None:
@@ -80,9 +83,17 @@ class TermRewriter:
             "think": False,
             "options": {"temperature": 0.0, "seed": self.seed, "num_ctx": 2048},
         }
-        resp = client.post(f"{self.host}/api/chat", json=payload, timeout=self.timeout_s)
-        resp.raise_for_status()
-        return Rewrite.model_validate_json(resp.json()["message"]["content"]).term.strip()
+        for wait in (*self.backoff_s, None):
+            try:
+                resp = client.post(f"{self.host}/api/chat", json=payload, timeout=self.timeout_s)
+                resp.raise_for_status()
+                return Rewrite.model_validate_json(resp.json()["message"]["content"]).term.strip()
+            except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+                if wait is None:
+                    raise
+                log.warning("Ollama error (%s); retrying in %.0f s", exc, wait)
+                time.sleep(wait)
+        raise AssertionError("unreachable")
 
     def rewrite(self, mentions: list[str]) -> dict[str, str]:
         """Rewritten term per mention (cached; new answers appended to the cache file)."""

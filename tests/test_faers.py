@@ -1,30 +1,33 @@
 from medsignal.signals.faers import drug_search_exact, ingredient_parts, matches_ingredient
 
+BS = chr(92)  # backslash: FAERS separates the substances of a combination product with it
 
-def test_matches_single_ingredient_with_salts_and_forms() -> None:
+
+def test_matches_single_ingredient_with_salts() -> None:
     parts = ingredient_parts("estradiol")
     assert matches_ingredient("ESTRADIOL", parts)
-    assert matches_ingredient("ESTRADIOL GEL 0.1%", parts)
-    assert matches_ingredient("ESTRADIOL,", parts)
-    assert not matches_ingredient("DROSPIRENONE AND ETHINYL ESTRADIOL", parts)
+    assert matches_ingredient("ESTRADIOL VALERATE", parts)
+    assert not matches_ingredient(f"DROSPIRENONE{BS}ETHINYL ESTRADIOL", parts)
     assert not matches_ingredient("ETHINYL ESTRADIOL", parts)  # different ingredient
     assert not matches_ingredient("GABAPENTIN", parts)  # co-medication on the same reports
     assert not matches_ingredient("ESTRADIOLX", parts)
+    assert matches_ingredient(f"ZOLPIDEM{BS}ZOLPIDEM TARTRATE", ingredient_parts("zolpidem"))
+    assert matches_ingredient("SEMAGLUTIDE", ingredient_parts("semaglutide"))
 
 
 def test_matches_combination_in_any_order() -> None:
     parts = ingredient_parts("ethinyl estradiol / norgestimate")
-    assert matches_ingredient("NORGESTIMATE AND ETHINYL ESTRADIOL", parts)
+    assert matches_ingredient(f"ETHINYL ESTRADIOL{BS}NORGESTIMATE", parts)
+    assert matches_ingredient(f"NORGESTIMATE{BS}ETHINYL ESTRADIOL", parts)
     assert not matches_ingredient("NORGESTIMATE", parts)
-    assert not matches_ingredient("LEVONORGESTREL AND ETHINYL ESTRADIOL", parts)
+    assert not matches_ingredient(f"ETHINYL ESTRADIOL{BS}LEVONORGESTREL", parts)
+    assert not matches_ingredient("", parts)
 
 
 def test_drug_search_keeps_case_of_exact_values() -> None:
     s = drug_search_exact(["ZOLPIDEM TARTRATE", "ZOLPIDEM"])
-    assert s == (
-        '(patient.drug.openfda.generic_name.exact:"ZOLPIDEM TARTRATE" OR '
-        'patient.drug.openfda.generic_name.exact:"ZOLPIDEM")'
-    )
+    field = "patient.drug.activesubstance.activesubstancename.exact"
+    assert s == f'({field}:"ZOLPIDEM TARTRATE" OR {field}:"ZOLPIDEM")'
 
 
 def test_pt_total_uses_word_search_for_caret_terms() -> None:

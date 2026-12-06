@@ -4,9 +4,12 @@ Usage:
     uv run python -m medsignal.signals.faers --config configs/signals.yaml
 
 For each ingredient with enough reviews (``faers.min_reviews``):
-1. list the ``generic_name`` values FAERS uses on reports that mention it, and keep only values
-   that *are* that ingredient (each " AND "-part starts with one of its ingredient names, one to
-   one), so "estradiol" does not pull in "drospirenone and ethinyl estradiol" or co-medications;
+1. list the coded active-substance values (``activesubstancename``) on reports that mention it, and
+   keep only values that *are* that ingredient set: every backslash-separated substance starts
+   with one of its ingredient names (salts allowed) and every ingredient is covered. So
+   "estradiol" does not pull in "drospirenone\\ethinyl estradiol" or co-medications on the report.
+   (The openFDA ``generic_name`` field was tried first and dropped: it misses drugs such as
+   semaglutide, listed as "ORAL SEMAGLUTIDE", and covers fewer reports; ADR-0026.)
 2. count reports listing any kept value, and the top PTs on those reports.
 Plus the number of reports per PT (vocabulary + all PTs seen in drug lists) and all reports.
 openFDA counts reports, and a report may list several drugs (all are counted, suspect or not);
@@ -30,32 +33,29 @@ from medsignal.utils import PROJECT_ROOT, git_sha, load_config, load_env
 
 log = logging.getLogger(__name__)
 
-GENERIC = "patient.drug.openfda.generic_name"
+SUBSTANCE = "patient.drug.activesubstance.activesubstancename"
 
 
 def ingredient_parts(key: str) -> list[str]:
     return [p.strip().upper() for p in key.split("/") if p.strip()]
 
 
+def _part_of(piece: str, parts: list[str]) -> str | None:
+    return next(
+        (p for p in parts if piece == p or piece.startswith(p + " ") or piece.startswith(p + ",")),
+        None,
+    )
+
+
 def matches_ingredient(value: str, parts: list[str]) -> bool:
-    """True if a FAERS generic-name value is exactly this ingredient set (salts/forms allowed)."""
-    pieces = [p.strip() for p in value.upper().split(" AND ")]
-    if len(pieces) != len(parts):
-        return False
-    remaining = list(parts)
-    for piece in pieces:
-        hit = next(
-            (
-                p
-                for p in remaining
-                if piece == p or piece.startswith(p + " ") or piece.startswith(p + ",")
-            ),
-            None,
-        )
-        if hit is None:
-            return False
-        remaining.remove(hit)
-    return True
+    """True if a FAERS active-substance value is exactly this ingredient set (salts allowed).
+
+    Substances are separated by a backslash ("ETHINYL ESTRADIOL\\NORGESTIMATE"); one ingredient may
+    appear twice as base and salt ("ZOLPIDEM\\ZOLPIDEM TARTRATE").
+    """
+    pieces = [p.strip() for p in value.upper().split("\\") if p.strip()]
+    hits = [_part_of(piece, parts) for piece in pieces]
+    return bool(pieces) and None not in hits and set(hits) == set(parts)
 
 
 _SAFE_PT = re.compile(r"^[A-Z0-9 ,()/.-]+$")
@@ -82,23 +82,23 @@ def pt_total(client: OpenFDAClient, pt: str) -> int | None:
 
 
 def drug_search_exact(values: list[str]) -> str:
-    return "(" + " OR ".join(f"{GENERIC}.exact:{quote(v, upper=False)}" for v in values) + ")"
+    return "(" + " OR ".join(f"{SUBSTANCE}.exact:{quote(v, upper=False)}" for v in values) + ")"
 
 
 def fetch_ingredient(client: OpenFDAClient, key: str, max_values: int) -> dict[str, Any]:
     parts = ingredient_parts(key)
-    phrase = " AND ".join(f"{GENERIC}:{quote(p)}" for p in parts)
+    phrase = " AND ".join(f"{SUBSTANCE}:{quote(p)}" for p in parts)
     values = [
         v
-        for v, _ in client.count(EVENTS, f"{GENERIC}.exact", search=phrase, limit=1000)
+        for v, _ in client.count(EVENTS, f"{SUBSTANCE}.exact", search=phrase, limit=1000)
         if matches_ingredient(v, parts)
     ][:max_values]
     if not values:
-        return {"ingredient": key, "generic_values": [], "n_reports": 0, "pts": []}
+        return {"ingredient": key, "substance_values": [], "n_reports": 0, "pts": []}
     search = drug_search_exact(values)
     return {
         "ingredient": key,
-        "generic_values": values,
+        "substance_values": values,
         "n_reports": client.total(EVENTS, search),
         "pts": client.count(EVENTS, PT_FIELD, search=search, limit=1000),
     }
@@ -133,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
                 "ingredient": key,
                 "reviews": int(counts[key]),
                 "n_reports": r["n_reports"],
-                "generic_values": r["generic_values"],
+                "substance_values": r["substance_values"],
             }
         )
         drug_pt += [{"ingredient": key, "pt": pt, "a": n} for pt, n in r["pts"]]
