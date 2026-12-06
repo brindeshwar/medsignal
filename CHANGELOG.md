@@ -11,6 +11,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Tooling: uv project (`pyproject.toml`), ruff, mypy, pytest, pre-commit, GitHub Actions CI, Dependabot, issue/PR templates.
 - Package skeleton `src/medsignal` with config loading, seeding and git-SHA helpers.
 
+### Added (Phase 4)
+- MedDRA normalisation (ADR-0024): FAERS PT vocabulary (`normalization.vocab`), SapBERT linker (`normalization.link`), LLM rewrite of low-confidence mentions (`normalization.rewrite`), B-cubed scoring against CADEC expert codes (`normalization.evaluate`; test F1 0.671 [0.661, 0.680] vs 0.519 for string match), corpus-wide linking (`normalization.link_corpus`).
+- Signals (ADR-0025/0026): RxNav drug -> ingredient resolution (`signals.drugs`), cached openFDA client, FAERS counts per ingredient (`signals.faers`), PRR/ROR with 95% CIs and the Evans rule (`signals.disproportionality`), review vs FAERS vs label comparison and the pre-specified zolpidem case study (`signals.build`).
+- Model cards for the student models generated from the reports, with optional Hugging Face Hub push (`extraction.publish`).
+
 ### Added (Phase 1)
 - `medsignal.data.download`: config-driven dataset download with pinned SHA-256 checksums and manifests (DrugRev, Druglib; manual-source checks for UCI Drugs.com and WebMD).
 - ADR-0011: merged UCI Drugs.com + DrugRev corpus (UCI #462 withdrawn).
