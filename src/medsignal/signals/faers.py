@@ -18,13 +18,14 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 from datetime import UTC, datetime
 from typing import Any
 
 import pandas as pd
 
 from medsignal.normalization.vocab import EVENTS, PT_FIELD, client_from_config
-from medsignal.signals.openfda import OpenFDAClient, quote
+from medsignal.signals.openfda import OpenFDAClient, OpenFDAError, quote
 from medsignal.utils import PROJECT_ROOT, git_sha, load_config, load_env
 
 log = logging.getLogger(__name__)
@@ -55,6 +56,29 @@ def matches_ingredient(value: str, parts: list[str]) -> bool:
             return False
         remaining.remove(hit)
     return True
+
+
+_SAFE_PT = re.compile(r"^[A-Z0-9 ,()/.-]+$")
+
+
+def pt_total(client: OpenFDAClient, pt: str) -> int | None:
+    """Reports listing ``pt``; None if openFDA cannot search it.
+
+    FAERS writes apostrophes as "^" ("ADDISON^S DISEASE"), which openFDA's search rejects. For such
+    terms we search the words (non-exact field) and read the exact term's count from a count query:
+    every report with the term matches the word search, so that count is the term's total.
+    """
+    if _SAFE_PT.match(pt):
+        return client.total(EVENTS, f"{PT_FIELD}:{quote(pt, upper=False)}")
+    words = [w for w in re.split(r"[^A-Z0-9]+", pt.upper()) if len(w) > 1]
+    if not words:
+        return None
+    search = "patient.reaction.reactionmeddrapt:(" + " AND ".join(words) + ")"
+    try:
+        counts = dict(client.count(EVENTS, PT_FIELD, search=search))
+    except OpenFDAError:
+        return None
+    return counts.get(pt)
 
 
 def drug_search_exact(values: list[str]) -> str:
@@ -120,9 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     pts = sorted(set(vocab) | {r["pt"] for r in drug_pt})
     pt_rows = []
     for i, pt in enumerate(pts, 1):
-        pt_rows.append(
-            {"pt": pt, "n_reports": client.total(EVENTS, f"{PT_FIELD}:{quote(pt, upper=False)}")}
-        )
+        pt_rows.append({"pt": pt, "n_reports": pt_total(client, pt)})
         if i % 1000 == 0:
             log.info("%s/%s PT totals (%s live calls)", i, len(pts), client.live_calls)
 
@@ -135,7 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     report = {
         "ingredients": len(ingredients),
         "ingredients_found_in_faers": int(sum(d["n_reports"] > 0 for d in drugs)),
-        "pts_with_totals": len(pt_rows),
+        "pts_with_totals": sum(r["n_reports"] is not None for r in pt_rows),
+        "pts_without_totals": [r["pt"] for r in pt_rows if r["n_reports"] is None],
         "faers_reports_total": n_total,
         "openfda_last_updated": client.get(EVENTS, {"limit": 1})["meta"].get("last_updated"),
         "live_openfda_calls": client.live_calls,

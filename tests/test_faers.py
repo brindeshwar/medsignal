@@ -25,3 +25,27 @@ def test_drug_search_keeps_case_of_exact_values() -> None:
         '(patient.drug.openfda.generic_name.exact:"ZOLPIDEM TARTRATE" OR '
         'patient.drug.openfda.generic_name.exact:"ZOLPIDEM")'
     )
+
+
+def test_pt_total_uses_word_search_for_caret_terms() -> None:
+    from medsignal.signals.faers import pt_total
+
+    class Stub:
+        def __init__(self) -> None:
+            self.calls: list[tuple[str, str | None]] = []
+
+        def total(self, endpoint: str, search: str | None = None) -> int:
+            self.calls.append(("total", search))
+            return 7
+
+        def count(self, endpoint: str, field_name: str, search: str | None = None) -> list:  # type: ignore[type-arg]
+            self.calls.append(("count", search))
+            return [("ADDISON^S DISEASE", 1005), ("FATIGUE", 147)]
+
+    stub = Stub()
+    assert pt_total(stub, "NAUSEA") == 7  # type: ignore[arg-type]
+    assert pt_total(stub, "ADDISON^S DISEASE") == 1005  # type: ignore[arg-type]
+    assert stub.calls[1] == (
+        "count",
+        "patient.reaction.reactionmeddrapt:(ADDISON AND DISEASE)",
+    )

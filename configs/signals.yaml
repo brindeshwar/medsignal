@@ -12,3 +12,23 @@ faers:
   max_generic_values: 40      # FAERS generic-name spellings OR-ed into one search
   out_dir: data/processed/signals
   report: reports/signals/faers.json
+
+signals_report: reports/signals/summary.json
+
+# Pre-specified before any signal was computed (2026-12-07). Expected: amnesia and complex sleep
+# behaviours (FDA 2019 boxed warning on zolpidem, eszopiclone, zaleplon); controls: common effects.
+case_study:
+  ingredient: zolpidem
+  pts:
+    - AMNESIA
+    - ANTEROGRADE AMNESIA
+    - MEMORY IMPAIRMENT
+    - SOMNAMBULISM
+    - ABNORMAL SLEEP-RELATED EVENT
+    - PARASOMNIA
+    - SLEEP-RELATED EATING DISORDER
+    - HALLUCINATION
+    - HALLUCINATION, VISUAL
+    - HEADACHE          # control
+    - DIZZINESS         # control
+    - SOMNOLENCE        # control
