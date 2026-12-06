@@ -1,0 +1,157 @@
+"""Fetch FAERS counts per active ingredient and per MedDRA PT from openFDA (cached).
+
+Usage:
+    uv run python -m medsignal.signals.faers --config configs/signals.yaml
+
+For each ingredient with enough reviews (``faers.min_reviews``):
+1. list the ``generic_name`` values FAERS uses on reports that mention it, and keep only values
+   that *are* that ingredient (each " AND "-part starts with one of its ingredient names, one to
+   one), so "estradiol" does not pull in "drospirenone and ethinyl estradiol" or co-medications;
+2. count reports listing any kept value, and the top PTs on those reports.
+Plus the number of reports per PT (vocabulary + all PTs seen in drug lists) and all reports.
+openFDA counts reports, and a report may list several drugs (all are counted, suspect or not);
+see ADR-0026 for what this means for PRR/ROR.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+from datetime import UTC, datetime
+from typing import Any
+
+import pandas as pd
+
+from medsignal.normalization.vocab import EVENTS, PT_FIELD, client_from_config
+from medsignal.signals.openfda import OpenFDAClient, quote
+from medsignal.utils import PROJECT_ROOT, git_sha, load_config, load_env
+
+log = logging.getLogger(__name__)
+
+GENERIC = "patient.drug.openfda.generic_name"
+
+
+def ingredient_parts(key: str) -> list[str]:
+    return [p.strip().upper() for p in key.split("/") if p.strip()]
+
+
+def matches_ingredient(value: str, parts: list[str]) -> bool:
+    """True if a FAERS generic-name value is exactly this ingredient set (salts/forms allowed)."""
+    pieces = [p.strip() for p in value.upper().split(" AND ")]
+    if len(pieces) != len(parts):
+        return False
+    remaining = list(parts)
+    for piece in pieces:
+        hit = next(
+            (
+                p
+                for p in remaining
+                if piece == p or piece.startswith(p + " ") or piece.startswith(p + ",")
+            ),
+            None,
+        )
+        if hit is None:
+            return False
+        remaining.remove(hit)
+    return True
+
+
+def drug_search_exact(values: list[str]) -> str:
+    return "(" + " OR ".join(f"{GENERIC}.exact:{quote(v, upper=False)}" for v in values) + ")"
+
+
+def fetch_ingredient(client: OpenFDAClient, key: str, max_values: int) -> dict[str, Any]:
+    parts = ingredient_parts(key)
+    phrase = " AND ".join(f"{GENERIC}:{quote(p)}" for p in parts)
+    values = [
+        v
+        for v, _ in client.count(EVENTS, f"{GENERIC}.exact", search=phrase, limit=1000)
+        if matches_ingredient(v, parts)
+    ][:max_values]
+    if not values:
+        return {"ingredient": key, "generic_values": [], "n_reports": 0, "pts": []}
+    search = drug_search_exact(values)
+    return {
+        "ingredient": key,
+        "generic_values": values,
+        "n_reports": client.total(EVENTS, search),
+        "pts": client.count(EVENTS, PT_FIELD, search=search, limit=1000),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--config", default="configs/signals.yaml")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    load_env()
+    cfg = load_config(args.config)
+    f = cfg["faers"]
+    norm_cfg = load_config(cfg["normalization_config"])
+    client = client_from_config(norm_cfg)
+    if not client.api_key:
+        log.warning("no OPENFDA_API_KEY: limited to 1,000 calls/day and 999 terms per count")
+
+    ri = pd.read_parquet(
+        (PROJECT_ROOT / cfg["drugs"]["out"]).with_name("review_ingredients.parquet")
+    )
+    counts = ri["ingredient_key"].dropna().value_counts()
+    ingredients = counts[counts >= int(f["min_reviews"])].index.tolist()
+    log.info("%s ingredients with >= %s reviews", len(ingredients), f["min_reviews"])
+
+    drugs, drug_pt = [], []
+    for i, key in enumerate(ingredients, 1):
+        r = fetch_ingredient(client, key, int(f["max_generic_values"]))
+        drugs.append(
+            {
+                "ingredient": key,
+                "reviews": int(counts[key]),
+                "n_reports": r["n_reports"],
+                "generic_values": r["generic_values"],
+            }
+        )
+        drug_pt += [{"ingredient": key, "pt": pt, "a": n} for pt, n in r["pts"]]
+        if i % 50 == 0:
+            log.info("%s/%s ingredients (%s live calls)", i, len(ingredients), client.live_calls)
+
+    vocab = pd.read_parquet(PROJECT_ROOT / norm_cfg["vocab"]["out"])["pt"]
+    pts = sorted(set(vocab) | {r["pt"] for r in drug_pt})
+    pt_rows = []
+    for i, pt in enumerate(pts, 1):
+        pt_rows.append(
+            {"pt": pt, "n_reports": client.total(EVENTS, f"{PT_FIELD}:{quote(pt, upper=False)}")}
+        )
+        if i % 1000 == 0:
+            log.info("%s/%s PT totals (%s live calls)", i, len(pts), client.live_calls)
+
+    out = PROJECT_ROOT / f["out_dir"]
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(drugs).to_parquet(out / "faers_drugs.parquet", index=False)
+    pd.DataFrame(drug_pt).to_parquet(out / "faers_drug_pt.parquet", index=False)
+    pd.DataFrame(pt_rows).to_parquet(out / "faers_pt.parquet", index=False)
+    n_total = client.total(EVENTS)
+    report = {
+        "ingredients": len(ingredients),
+        "ingredients_found_in_faers": int(sum(d["n_reports"] > 0 for d in drugs)),
+        "pts_with_totals": len(pt_rows),
+        "faers_reports_total": n_total,
+        "openfda_last_updated": client.get(EVENTS, {"limit": 1})["meta"].get("last_updated"),
+        "live_openfda_calls": client.live_calls,
+        "meta": {
+            "config": args.config,
+            "git_sha": git_sha(),
+            "built_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        },
+    }
+    rp = PROJECT_ROOT / f["report"]
+    rp.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
+    log.info(
+        "FAERS: %s/%s ingredients found", report["ingredients_found_in_faers"], len(ingredients)
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

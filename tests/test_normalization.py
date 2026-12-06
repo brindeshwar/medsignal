@@ -69,3 +69,21 @@ def test_rewriter_uses_cache_without_calling_server(tmp_path) -> None:  # type: 
     rw = TermRewriter("m", cache, host="http://127.0.0.1:9")  # unreachable: must not be called
     assert rw.rewrite(["diarhea"]) == {"diarhea": "Diarrhoea"}
     assert build_messages("x")[-1] == {"role": "user", "content": "x"}
+
+
+def test_generic_pattern_matches_only_eventless_phrases() -> None:
+    import re
+
+    from medsignal.normalization.link_corpus import is_generic
+    from medsignal.utils import load_config
+
+    pat = re.compile(load_config("configs/normalization.yaml")["corpus"]["generic_pattern"])
+    for m in (
+        "side effects",
+        "horrible side effects",
+        "very bad side effects",
+        "a lot of side effects",
+    ):
+        assert is_generic(m, pat), m
+    for m in ("nausea", "stomach problems", "side effects like nausea", "skin reactions"):
+        assert not is_generic(m, pat), m

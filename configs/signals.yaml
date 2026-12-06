@@ -5,3 +5,10 @@ drugs:
   cache_dir: data/raw/rxnav/cache        # RxNav responses (git-ignored)
   out: data/processed/signals/drug_ingredients.parquet
   report: reports/signals/drugs.json
+normalization_config: configs/normalization.yaml
+
+faers:
+  min_reviews: 100            # ingredients with fewer reviews are too sparse for review-side PRR
+  max_generic_values: 40      # FAERS generic-name spellings OR-ed into one search
+  out_dir: data/processed/signals
+  report: reports/signals/faers.json
