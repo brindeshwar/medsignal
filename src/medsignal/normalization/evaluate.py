@@ -23,6 +23,7 @@ import pandas as pd
 from medsignal.evaluation.external import GoldDoc, load_cadec
 from medsignal.evaluation.normalization import bcubed, bcubed_ci
 from medsignal.normalization.link import Linker, SapBertEncoder, frequency_prior, norm_mention
+from medsignal.normalization.rewrite import TermRewriter
 from medsignal.utils import PROJECT_ROOT, git_sha, load_config, load_env
 
 log = logging.getLogger(__name__)
@@ -71,6 +72,33 @@ def evaluate_split(
     }
 
 
+def combine_with_rewrite(
+    base: list[tuple[str, float]],
+    rewritten: list[str | None],
+    exact: list[bool],
+    threshold: float,
+) -> list[str]:
+    """Use the rewritten link when the mention is not an exact name and SapBERT is unsure."""
+    out = []
+    for (pt, sim), rw, ex in zip(base, rewritten, exact, strict=True):
+        out.append(rw if (rw is not None and not ex and sim < threshold) else pt)
+    return out
+
+
+def rewritten_links(
+    texts: list[str], rewriter: TermRewriter, linker: Linker, enc: SapBertEncoder, k: int
+) -> tuple[list[str | None], dict[str, str]]:
+    """Link the LLM's rewrite of each mention; None where the LLM answered 'unclear'."""
+    terms = rewriter.rewrite(sorted(set(texts)))
+    uniq = sorted({norm_mention(t) for t in terms.values()})
+    ranked = dict(zip(uniq, linker.rank(uniq, enc.encode(uniq), k=k), strict=True))
+    out: list[str | None] = []
+    for t in texts:
+        rw = norm_mention(terms[t])
+        out.append(None if rw == "unclear" else ranked[rw][0][0])
+    return out, terms
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", default="configs/normalization.yaml")
@@ -113,6 +141,30 @@ def main(argv: list[str] | None = None) -> int:
     best_w = sorted(grid, key=lambda w: (-grid[w], w))[0]
     log.info("dev prior-weight grid %s -> %s", grid, best_w)
 
+    # LLM rewrite of low-confidence mentions: threshold chosen on dev only.
+    rw_cfg = cfg["rewrite"]
+    rewrite_pred: dict[str, dict[float, list[str]]] = {}
+    rewrite_terms: dict[str, dict[str, str]] = {}
+    if rw_cfg["enabled"]:
+        rewriter = TermRewriter(rw_cfg["model"], PROJECT_ROOT / rw_cfg["cache"])
+        linker0 = Linker(terms, term_vecs)
+        for name, (df, vecs) in data.items():
+            texts = [norm_mention(t) for t in df["text"]]
+            base_top = [r[0] for r in linker0.rank(texts, vecs, k=k)]
+            rw, rewrite_terms[name] = rewritten_links(texts, rewriter, linker0, enc, k)
+            ex = [linker0.is_exact(t) for t in texts]
+            rewrite_pred[name] = {
+                float(tau): combine_with_rewrite(base_top, rw, ex, float(tau))
+                for tau in rw_cfg["thresholds"]
+            }
+        dev_df = data["dev"][0]
+        tau_grid = {
+            tau: bcubed(dev_df["code"].tolist(), pred)["f1"]
+            for tau, pred in rewrite_pred["dev"].items()
+        }
+        best_tau = sorted(tau_grid, key=lambda t: (-tau_grid[t], t))[0]
+        log.info("dev rewrite-threshold grid %s -> %s", tau_grid, best_tau)
+
     out_dir = PROJECT_ROOT / ev["report_dir"]
     out_dir.mkdir(parents=True, exist_ok=True)
     pred_dir = PROJECT_ROOT / cfg["vocab"]["out"]
@@ -137,6 +189,17 @@ def main(argv: list[str] | None = None) -> int:
                 "built_utc": datetime.now(UTC).isoformat(timespec="seconds"),
             },
         }
+        if rewrite_pred:
+            pred = rewrite_pred[name][best_tau]
+            report["rewrite"] = {
+                "model": rw_cfg["model"],
+                "threshold": best_tau,
+                "threshold_grid_dev_f1": {str(t): round(f, 4) for t, f in tau_grid.items()},
+                "rewritten_share": round(
+                    sum(a != b for a, b in zip(pred, base["_pred"], strict=True)) / len(pred), 4
+                ),
+            }
+            report["systems"]["sapbert_rewrite"] = score(df, pred, n_boot, seed)
         (out_dir / f"cadec_{name}.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"
         )

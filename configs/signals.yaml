@@ -1,0 +1,7 @@
+# Phase 4: drug resolution, FAERS comparison, disproportionality (ADR-0025).
+data_config: configs/data.yaml
+
+drugs:
+  cache_dir: data/raw/rxnav/cache        # RxNav responses (git-ignored)
+  out: data/processed/signals/drug_ingredients.parquet
+  report: reports/signals/drugs.json

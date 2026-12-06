@@ -41,3 +41,31 @@ def test_linker_prefers_exact_name_then_cosine() -> None:
 
 def test_norm_mention() -> None:
     assert norm_mention("  Bad   Headaches ") == "bad headaches"
+
+
+def test_combine_with_rewrite_only_replaces_unsure_non_exact() -> None:
+    from medsignal.normalization.evaluate import combine_with_rewrite
+
+    base = [("NAUSEA", 1.0), ("DACTYLITIS", 0.55), ("HEADACHE", 0.92), ("PRIAPISM", 0.5)]
+    rewritten = ["NAUSEA", "DIARRHOEA", "MIGRAINE", None]  # None = LLM said "unclear"
+    exact = [True, False, False, False]
+    out = combine_with_rewrite(base, rewritten, exact, threshold=0.8)
+    assert out == ["NAUSEA", "DIARRHOEA", "HEADACHE", "PRIAPISM"]
+
+
+def test_rewriter_uses_cache_without_calling_server(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    import json
+
+    from medsignal.normalization.rewrite import TermRewriter, build_messages
+
+    cache = tmp_path / "c.jsonl"
+    cache.write_text(
+        json.dumps({"mention": "diarhea", "term": "Diarrhoea", "model": "m"})
+        + "\n"
+        + json.dumps({"mention": "diarhea", "term": "other", "model": "other-model"})
+        + "\n",
+        encoding="utf-8",
+    )
+    rw = TermRewriter("m", cache, host="http://127.0.0.1:9")  # unreachable: must not be called
+    assert rw.rewrite(["diarhea"]) == {"diarhea": "Diarrhoea"}
+    assert build_messages("x")[-1] == {"role": "user", "content": "x"}

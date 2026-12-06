@@ -3,29 +3,32 @@
 > **Hand-off file.** Every agent/person reads this first and updates it last (see AGENTS.md §2-3).
 > Keep "Now" short and current; append to the Session log, never rewrite history.
 
-**Current phase:** Phase 3 done except HF Hub publishing (needs owner's HF token); PR pending
-**Branch:** `feat/student-encoder`
-**Last updated:** 2026-10-13
+**Current phase:** Phase 4 (normalisation & signals) in progress; a Phase 1 data fix (ADR-0023) lands first
+**Branches:** `fix/cross-source-dedup` (data fix, PR pending) -> `feat/normalization` (stacked on it)
+**Last updated:** 2026-12-07
 
 ## Now (in progress)
 
-- ADR-0018: owner annotation replaced by expert corpora. CADEC v2 downloaded, loaded, split (dev 313 / test 937 posts). PsyTAR waiting for owner's one-minute browser download (`docs/SETUP.md` §5). PR pending on `feat/external-gold`.
+- ADR-0023 duplicate fix: corpus 263,862 -> 249,449 reviews; splits, TF-IDF baseline, EDA regenerated. Still running: encoder sentiment baseline (3 seeds; seed 13 done), then filter full-corpus outputs + infer the 178 changed reviews (`extraction.infer` is now resumable by review ID), then refresh `corpus_summary.json`, README/CHANGELOG numbers, open the PR.
+- Phase 4 (ADR-0024): FAERS PT vocabulary (6,328 PTs), SapBERT linker, CADEC B-cubed evaluation (test 0.633 vs string 0.519). LLM rewrite of low-confidence mentions coded (`normalization.rewrite`), not yet run (needs the GPU + `ollama serve`).
+- Drug -> ingredient resolution via RxNav (`signals.drugs`, ADR-0025 to write) running.
 
 ## Next (ordered)
 
-1. Phase 2: teacher benchmark harness on CADEC dev (strict/relaxed span F1), candidate local LLMs.
-2. Owner (whenever convenient): download PsyTAR xlsx (`docs/SETUP.md` §5).
-3. Optional: encoder with class weighting (neutral F1 is the weak spot); not required for Phase 1.
-4. Owner (#2), later: HF token, openFDA key, WebMD CSV (see `docs/SETUP.md`). Ollama done.
+1. Finish the data-fix PR (see Now), merge, rebase `feat/normalization`.
+2. Run the rewrite evaluation on CADEC dev/test (threshold chosen on dev).
+3. Link all 172,632 unique mention strings; FAERS per-ingredient counts; PRR/ROR (reviews and FAERS); "frequent in reviews, absent from label"; zolpidem case study.
+4. Owner: `OPENFDA_API_KEY` (no-key limit is 1,000 calls/day; FAERS totals per PT need more) and `HF_TOKEN` in `.env` (value right after `=`).
 
 ## Blockers / waiting on owner
 
-- WebMD dataset requires Kaggle login (owner downloads).
+- `HF_TOKEN`, `OPENFDA_API_KEY` empty in `.env`.
+- Optional later: MedDRA academic licence for a direct accuracy check (ADR-0024).
 
 ## Known facts about the data (verified 2026-10-13)
 
 - **UCI #462 (Drugs.com) withdrawn** from UCI (403 / API not found). Using local train copy (161,297 rows) + DrugRev (Mendeley, CC BY 4.0, 392,510 rows, 2008-2023). See ADR-0011.
-- DrugRev truncates overlapping reviews: 34.8% >10% shorter, 26.5% lose >50% (93,517 matched pairs, build report); 37% duplicate texts; 25,036 rows with shifted `IntakeTime`; has `UserName` (drop at load).
+- DrugRev truncates overlapping reviews: 34.6% >10% shorter, 26.2% lose >50% (106,854 matched pairs after ADR-0023; was 34.8% / 26.5% on 93,517); 37% duplicate texts; 25,036 rows with shifted `IntakeTime`; has `UserName` (drop at load).
 - Local `drugsComTrain_raw.csv`: 161,297 rows (official test file unobtainable).
 - 48,879 duplicate (review, rating) rows (~30%); 62% of reviews contain HTML entities (`&#039;`).
 - Rating distribution skewed: 10 stars = 32%, 1 star = 13%.
