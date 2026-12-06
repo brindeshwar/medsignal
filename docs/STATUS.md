@@ -133,3 +133,9 @@
 - Merged PR #29 (Phase 3). Tested Dependabot #30 (transformers 5.22, pandas 3.1, ...) locally merged with main: 95 tests, mypy, span + review smoke training OK; rebase requested.
 - Truncation figures corrected: the build report now also records `lost_over_half_rate` (26.5%) and `identical_length_rate` (22.2%) next to `truncated_rate` (34.8%) on 93,517 matched pairs. Early exploratory figures (27.7% / 18.8%, prefix-only matching with false matches) removed from DATA, DECISIONS, STATUS.
 - Owner decision: publish student models as **public** HF repos. Next: HF publishing, then Phase 4 (MedDRA normalisation, openFDA FAERS/labels, PRR/ROR signals).
+
+### 2026-12-06/07: Claude Code (Opus 5.5), session 16
+- Merged PR #32 (truncation figures) and Dependabot #33 (12 updates; re-tested locally with the GPU extra: 95 tests, saved student re-scored on CADEC dev 0.8003 vs recorded 0.799).
+- Found and fixed missed cross-source duplicates (ADR-0023): DrugRev drops punctuation that UCI keeps. Corpus 263,862 -> 249,449 reviews; splits 179,507 / 22,438 / 22,438 / 25,066; TF-IDF test 0.634 -> 0.612; ModernBERT sentiment 0.646 -> 0.643 ± 0.003 (holdout 0.613 -> 0.623); full corpus 498,197 mentions, 160,563 reviews with an ADE. Leakage demo and all CADEC results unchanged. `extraction.infer` is now resumable by review ID (only the 178 reviews whose kept text changed were re-run).
+- The encoder baseline process grew to 14 GB RAM across seeds (paging, ~25x slower; also a game running); seed 2026 was rerun in a fresh process. Run seeds in separate processes on this 16 GB laptop.
+- Owner added `OPENFDA_API_KEY` and `HF_TOKEN` (fine-grained, repo write); both verified.

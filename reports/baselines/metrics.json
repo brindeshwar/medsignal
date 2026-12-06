@@ -2,12 +2,12 @@
   "majority": {
     "val": {
       "macro_f1": {
-        "mean": 0.2448,
+        "mean": 0.2439,
         "std": 0.0,
         "n_runs": 1
       },
       "accuracy": {
-        "mean": 0.5803,
+        "mean": 0.5769,
         "std": 0.0,
         "n_runs": 1
       },
@@ -19,12 +19,12 @@
     },
     "test": {
       "macro_f1": {
-        "mean": 0.2448,
+        "mean": 0.2439,
         "std": 0.0,
         "n_runs": 1
       },
       "accuracy": {
-        "mean": 0.5803,
+        "mean": 0.5769,
         "std": 0.0,
         "n_runs": 1
       },
@@ -36,12 +36,12 @@
     },
     "drug_holdout": {
       "macro_f1": {
-        "mean": 0.2462,
+        "mean": 0.2425,
         "std": 0.0,
         "n_runs": 1
       },
       "accuracy": {
-        "mean": 0.5856,
+        "mean": 0.5717,
         "std": 0.0,
         "n_runs": 1
       },
@@ -55,51 +55,51 @@
   "tfidf_logreg": {
     "val": {
       "macro_f1": {
-        "mean": 0.637,
+        "mean": 0.622,
         "std": 0.0,
         "n_runs": 1
       },
       "accuracy": {
-        "mean": 0.7525,
+        "mean": 0.7354,
         "std": 0.0,
         "n_runs": 1
       },
       "qwk": {
-        "mean": 0.6769,
+        "mean": 0.6752,
         "std": 0.0,
         "n_runs": 1
       }
     },
     "test": {
       "macro_f1": {
-        "mean": 0.6343,
+        "mean": 0.6119,
         "std": 0.0,
         "n_runs": 1
       },
       "accuracy": {
-        "mean": 0.7533,
+        "mean": 0.7308,
         "std": 0.0,
         "n_runs": 1
       },
       "qwk": {
-        "mean": 0.6814,
+        "mean": 0.6716,
         "std": 0.0,
         "n_runs": 1
       }
     },
     "drug_holdout": {
       "macro_f1": {
-        "mean": 0.5944,
+        "mean": 0.6055,
         "std": 0.0,
         "n_runs": 1
       },
       "accuracy": {
-        "mean": 0.7248,
+        "mean": 0.7107,
         "std": 0.0,
         "n_runs": 1
       },
       "qwk": {
-        "mean": 0.6259,
+        "mean": 0.6444,
         "std": 0.0,
         "n_runs": 1
       }
@@ -108,52 +108,52 @@
   "encoder": {
     "val": {
       "macro_f1": {
-        "mean": 0.65,
-        "std": 0.0034,
+        "mean": 0.6409,
+        "std": 0.0062,
         "n_runs": 3
       },
       "accuracy": {
-        "mean": 0.8305,
-        "std": 0.0116,
+        "mean": 0.8361,
+        "std": 0.0014,
         "n_runs": 3
       },
       "qwk": {
-        "mean": 0.7706,
-        "std": 0.0216,
+        "mean": 0.7843,
+        "std": 0.0017,
         "n_runs": 3
       }
     },
     "test": {
       "macro_f1": {
-        "mean": 0.6464,
-        "std": 0.0016,
+        "mean": 0.6434,
+        "std": 0.0034,
         "n_runs": 3
       },
       "accuracy": {
-        "mean": 0.832,
-        "std": 0.0111,
+        "mean": 0.8369,
+        "std": 0.0006,
         "n_runs": 3
       },
       "qwk": {
-        "mean": 0.7757,
-        "std": 0.0214,
+        "mean": 0.7844,
+        "std": 0.0011,
         "n_runs": 3
       }
     },
     "drug_holdout": {
       "macro_f1": {
-        "mean": 0.6126,
-        "std": 0.0018,
+        "mean": 0.6232,
+        "std": 0.0015,
         "n_runs": 3
       },
       "accuracy": {
-        "mean": 0.8112,
-        "std": 0.0108,
+        "mean": 0.8226,
+        "std": 0.0001,
         "n_runs": 3
       },
       "qwk": {
-        "mean": 0.7252,
-        "std": 0.025,
+        "mean": 0.7616,
+        "std": 0.0003,
         "n_runs": 3
       }
     },
@@ -163,13 +163,13 @@
       2026
     ],
     "reviews_per_second_test": {
-      "mean": 286.2333,
-      "std": 153.5502,
+      "mean": 296.8333,
+      "std": 89.4424,
       "n_runs": 3
     }
   },
   "meta": {
-    "git_sha": "5ea56f8",
+    "git_sha": "eff7251",
     "encoder_runs": 3
   }
 }
