@@ -77,7 +77,7 @@ drug labels, shipped as an evidence explorer with open models and an honest writ
 - [x] Evaluate all on CADEC test (student 3 seeds); speed (`reports/student/README.md`)
 - [ ] Cross-platform: evaluate on WebMD sample (owner annotates 100 WebMD reviews, or use rating-derived proxy where valid)
 - [x] Run student over all de-duplicated reviews; store mentions table (parquet): 498,197 mentions in 249,449 reviews (after the ADR-0023 duplicate fix)
-- [ ] Publish model to HF Hub with model card
+- [x] Publish model to HF Hub with model card (span tagger + review labeller, public, CC BY-NC 4.0; 2026-12-07)
 
 **Acceptance:** results table (teacher vs student vs GLiNER) with mean ± std; full-corpus mentions table.
 
