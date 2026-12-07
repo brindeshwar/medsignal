@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { api, displayName, type DrugEntry } from "@/lib/api";
+import { api, displayName, type DrugEntry, page } from "@/lib/api";
 
 /** Combobox over ingredient and brand names; Enter opens the highlighted drug. */
 export function DrugSearch({ autoFocus = false }: { autoFocus?: boolean }) {
@@ -30,7 +30,7 @@ export function DrugSearch({ autoFocus = false }: { autoFocus?: boolean }) {
 
   const answered = q.trim() !== "" && res.q === q;
   const hits = answered ? res.hits : [];
-  const open = (d: DrugEntry) => router.push(`/drug/?d=${d.slug}`);
+  const open = (d: DrugEntry) => router.push(page(`/drug/?d=${d.slug}`));
   const matched = (d: DrugEntry) => {
     const n = d.names.find((x) => x.toLowerCase().includes(q.trim().toLowerCase()));
     return n && n.toLowerCase() !== d.key ? n : null;
@@ -64,7 +64,7 @@ export function DrugSearch({ autoFocus = false }: { autoFocus?: boolean }) {
             setQ("");
           }
         }}
-        placeholder="Type a drug or brand, e.g. Ambien, Sprintec, lisinopril"
+        placeholder="Type a drug or brand, e.g. Ambien, Mirena, lisinopril"
         className="w-full bg-surface border border-ink/70 rounded-md px-4 h-14 text-[18px] placeholder:text-muted/80 focus:outline-none focus-visible:outline-2"
       />
       {error && (

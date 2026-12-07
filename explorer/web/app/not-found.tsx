@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { page } from "@/lib/api";
 
 export default function NotFound() {
   return (
@@ -6,7 +7,7 @@ export default function NotFound() {
       <h1 className="text-2xl font-semibold">This page does not exist</h1>
       <p className="mt-2 text-muted">
         <Link href="/" className="underline">Search for a drug</Link> or browse{" "}
-        <Link href="/classes/" className="underline">drug classes</Link>.
+        <Link href={page("/classes/")} className="underline">drug classes</Link>.
       </p>
     </div>
   );

@@ -65,17 +65,19 @@ def test_pick_quotes_one_per_review_most_liked_first() -> None:
     assert _hl(q[0]["text"], *q[0]["hl"]) == "nausea"
 
 
-def test_deploy_collect_and_space_card(tmp_path) -> None:  # type: ignore[no-untyped-def]
-    from medsignal.app.deploy import collect, space_readme
+def test_deploy_stage_and_space_card(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from medsignal.app.deploy import space_readme, stage
 
-    (tmp_path / "a" / "b").mkdir(parents=True)
-    (tmp_path / "a" / "b" / "x.json").write_text("{}")
-    (tmp_path / "Dockerfile").write_text("FROM x")
-    files = collect(tmp_path, ["Dockerfile", "a/**/*", "Dockerfile"])
-    assert [f.relative_to(tmp_path).as_posix() for f in files] == [
-        "Dockerfile",
-        "a/b/x.json",
-    ]  # sorted by POSIX path
+    out, bundle = tmp_path / "out", tmp_path / "bundle"
+    (out / "drug" / "__next.drug").mkdir(parents=True)
+    (out / "index.html").write_text("<html>")
+    (out / "drug" / "__next.drug" / "__PAGE__.txt").write_text("rsc")
+    (bundle / "drugs").mkdir(parents=True)
+    (bundle / "index.json").write_text("[]")
     card = space_readme({"title": "T", "short_description": "S"}, "https://example.org", "abc123")
-    assert card.startswith("---\n") and "sdk: docker" in card and "app_port: 7860" in card
+    assert card.startswith("---\n") and "sdk: static" in card and "app_file: index.html" in card
     assert "not medical advice" in card and "abc123" in card
+    dest = tmp_path / "space"
+    assert stage(out, bundle, dest, card) == 1
+    assert (dest / "drug" / "__next.drug.__PAGE__.txt").read_text() == "rsc"  # name Next requests
+    assert (dest / "data" / "index.json").exists() and (dest / "README.md").exists()

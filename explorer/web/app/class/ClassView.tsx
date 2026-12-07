@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { StopReasons } from "@/components/StopReasons";
-import { api, displayName, pct, ptLabel, type ClassEntry, type DrugEntry } from "@/lib/api";
+import { api, displayName, pct, ptLabel, type ClassEntry, type DrugEntry, page } from "@/lib/api";
 
 export function ClassView() {
   const slug = useSearchParams().get("c") ?? "";
@@ -28,7 +28,7 @@ export function ClassView() {
       <div className="mx-auto max-w-3xl px-5 sm:px-8 py-14">
         <h1 className="text-2xl font-semibold mb-2">Class not found</h1>
         <p className="text-muted">
-          Pick one from the <Link href="/classes/" className="underline">list of drug classes</Link>.
+          Pick one from the <Link href={page("/classes/")} className="underline">list of drug classes</Link>.
         </p>
       </div>
     );
@@ -39,7 +39,7 @@ export function ClassView() {
   return (
     <article className="mx-auto max-w-6xl px-5 sm:px-8 py-10">
       <p className="text-[14px]">
-        <Link href="/classes/" className="underline text-muted hover:text-ink">All drug classes</Link>
+        <Link href={page("/classes/")} className="underline text-muted hover:text-ink">All drug classes</Link>
       </p>
       <h1 className="mt-3 text-[clamp(1.9rem,4.5vw,3rem)] leading-[1.08] font-semibold tracking-[-0.02em] max-w-[26ch]">
         {c.epc}
@@ -74,7 +74,7 @@ export function ClassView() {
               {members.map((d) => (
                 <tr key={d.slug} className="border-t border-rule">
                   <th scope="row" className="text-left font-normal py-1.5">
-                    <Link href={`/drug/?d=${d.slug}`} className="hover:underline">{displayName(d)}</Link>
+                    <Link href={page(`/drug/?d=${d.slug}`)} className="hover:underline">{displayName(d)}</Link>
                   </th>
                   <td className="text-right py-1.5">{d.reviews.toLocaleString()}</td>
                   <td className="text-right py-1.5">{pct(d.ae_stop_rate, 1)}</td>

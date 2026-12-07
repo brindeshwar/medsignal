@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { api, pct, type ClassEntry } from "@/lib/api";
+import { api, slugify, pct, type ClassEntry, page } from "@/lib/api";
 
-const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Classes ranked by the lower 95% bound of the side-effect stop rate (ADR-0027). */
 export default function Classes() {
@@ -45,7 +44,7 @@ export default function Classes() {
             {rows.map((c) => (
               <tr key={c.epc} className="border-t border-rule">
                 <th scope="row" className="text-left font-normal py-2 pr-3">
-                  <Link href={`/class/?c=${slugify(c.epc)}`} className="hover:underline">
+                  <Link href={page(`/class/?c=${slugify(c.epc)}`)} className="hover:underline">
                     {c.epc}
                   </Link>
                   <span className="block text-[12px] text-muted">{c.ingredients} drugs</span>

@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { DrugSearch } from "@/components/DrugSearch";
 import { SignalLadder } from "@/components/SignalLadder";
-import { api, pct, type DrugDetail, type Meta } from "@/lib/api";
+import { api, pct, type DrugDetail, type Meta, page } from "@/lib/api";
 
 const EXAMPLES = [
   { slug: "zolpidem", label: "Ambien" },
-  { slug: "ethinyl-estradiol-norgestimate", label: "Sprintec" },
+  { slug: "levonorgestrel", label: "Mirena" },
   { slug: "lisinopril", label: "Lisinopril" },
   { slug: "empagliflozin", label: "Jardiance" },
   { slug: "sertraline", label: "Zoloft" },
@@ -52,7 +52,7 @@ export default function Home() {
             Try{" "}
             {EXAMPLES.map((e, i) => (
               <span key={e.slug}>
-                <Link href={`/drug/?d=${e.slug}`} className="underline hover:text-ink">
+                <Link href={page(`/drug/?d=${e.slug}`)} className="underline hover:text-ink">
                   {e.label}
                 </Link>
                 {i < EXAMPLES.length - 1 ? ", " : ""}
@@ -74,7 +74,7 @@ export default function Home() {
               sleepwalking and hallucinations, while headache and dizziness, common with most drugs, are not
               disproportionate. Select a row to read the reviews.
             </p>
-            <Link href="/drug/?d=zolpidem" className="inline-block mt-5 underline text-[15px]">
+            <Link href={page("/drug/?d=zolpidem")} className="inline-block mt-5 underline text-[15px]">
               All side effects of zolpidem
             </Link>
           </div>
@@ -109,7 +109,7 @@ export default function Home() {
             {meta.stop_profiles.reviews.toLocaleString()} reviews,{" "}
             {meta.stop_profiles.stopped_or_planned.toLocaleString()} say the person stopped or planned to stop, and{" "}
             {pct(meta.stop_profiles.reason_shares_of_stops.adverse_event)} of those name side effects as a reason.{" "}
-            <Link href="/method/" className="underline">
+            <Link href={page("/method/")} className="underline">
               Method and limitations
             </Link>
           </p>

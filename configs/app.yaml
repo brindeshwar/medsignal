@@ -13,13 +13,10 @@ quote_max_chars: 280       # snippet window around the mention
 faers_top: 15              # strongest FAERS signals listed per drug, for contrast
 quote_sources: [drugrev]   # CC BY 4.0 text only; UCI text is "do not redistribute" (docs/DATA.md)
 
-space:                       # Hugging Face Docker Space (medsignal.app.deploy --push)
+space:                       # free static Hugging Face Space (medsignal.app.deploy --push, ADR-0029)
   repo: medsignal-explorer
   title: MedSignal explorer
-  short_description: Patient drug reviews vs FDA FAERS, with the quotes behind them
-  # Files uploaded, relative to the project root (build context of the Dockerfile).
-  include: [Dockerfile, .dockerignore, explorer/server/Cargo.toml, explorer/server/Cargo.lock,
-            "explorer/server/src/**/*", explorer/web/package.json, explorer/web/package-lock.json,
-            explorer/web/next.config.ts, explorer/web/tsconfig.json, explorer/web/eslint.config.mjs,
-            "explorer/web/app/**/*", "explorer/web/components/**/*", "explorer/web/lib/**/*",
-            "data/processed/app/**/*"]
+  short_description: Patient drug reviews vs FDA FAERS, with quotes   # HF limit: 60 chars
+  project_url: https://github.com/brindeshwar/medsignal
+  web_dir: explorer/web        # built with NEXT_PUBLIC_STATIC=1
+  stage_dir: .cache/space      # assembled Space contents (git-ignored)
