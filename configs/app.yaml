@@ -20,3 +20,11 @@ space:                       # free static Hugging Face Space (medsignal.app.dep
   project_url: https://github.com/brindeshwar/medsignal
   web_dir: explorer/web        # built with NEXT_PUBLIC_STATIC=1
   stage_dir: .cache/space      # assembled Space contents (git-ignored)
+
+# Technical report -> PDF (medsignal.app.report_pdf)
+technical_report:
+  markdown: reports/medsignal_report.md
+  html: .cache/report/medsignal_report.html
+  pdf: reports/medsignal_report.pdf
+  browser_profile: .cache/report/browser-profile
+  footer: "Research prototype, not medical advice."

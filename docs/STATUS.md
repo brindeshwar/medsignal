@@ -4,7 +4,7 @@
 > Keep "Now" short and current; append to the Session log, never rewrite history.
 
 **Current phase:** Phase 5 (product & write-up): explorer live, write-up next
-**Branches:** `docs/report-outline` (not pushed)
+**Branches:** `docs/report`
 **Last updated:** 2026-12-07
 
 ## Now (in progress)
@@ -17,7 +17,7 @@
 
 ## Next (ordered)
 
-1. Technical report in the owner's own words, from the scaffold `reports/medsignal_report_outline.md` (sections, numbers with sources, figure picks); then release v1.0.0.
+1. Release v1.0.0 (report done: `reports/medsignal_report.pdf`, ADR-0030). Owner: read the report before interviews.
 2. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug. Seen in the app: "Candida sepsis" among SGLT2 inhibitor stops (14 reviews) is almost certainly yeast infections mislinked.
 
 ## Blockers / waiting on owner
@@ -159,3 +159,4 @@
 - Replaced the "Sprintec" example: reviews of it are filed under the generic name, so the brand is not searchable. Examples are now Ambien, Mirena, Lisinopril, Jardiance, Zoloft.
 - Merged PR #39. README rewritten for the finished project: demo and model links, screenshot of the zolpidem case study (`reports/figures/explorer_zolpidem.png`, captured from the live Space with headless Edge via playwright-core in `.cache/shot`), results tables for extraction, review labels, MedDRA linking, signals and stop profiles (each with its source report), explorer and Docker instructions, limitations, full pipeline commands. Fixed stale claims (WebMD, ~215K reviews, 3,000+ drugs, human gold set).
 - Merged PR #40 (README). Added `reports/medsignal_report_outline.md`: a scaffold for the owner's technical report (section plan, word budgets, every headline number with its source file, error-analysis cases, pre-PDF checklist). No report prose written by the agent, per PLAN.
+- Owner declined to write the report and asked the agent to. Wrote `reports/medsignal_report.md` (abstract, data, method, results with 4 tables and the explorer figure, error analysis, limitations, references), every number checked against its `reports/` JSON; built the 6-page PDF with new `medsignal.app.report_pdf` (markdown -> HTML -> headless Edge, config in `configs/app.yaml`, dev dependency `markdown`). ADR-0030 records the authorship change. Fixed the README's ambiguous CGRP sentence (CGRP antagonists have the highest "didn't work" share of any class; side effects still lead their stops).

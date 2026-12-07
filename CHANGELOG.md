@@ -12,6 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Package skeleton `src/medsignal` with config loading, seeding and git-SHA helpers.
 
 ### Added (Phase 5)
+- Technical report (`reports/medsignal_report.md`, 6-page PDF built by `medsignal.app.report_pdf` with headless Edge/Chrome); drafted by the agent at the owner's request (ADR-0030).
 - README rewritten with final results (each linked to its report), demo link, app screenshot, limitations and the full pipeline.
 - Evidence explorer (ADR-0028): data bundle export (`medsignal.app.export`), Rust API server (`explorer/server`), Next.js UI (`explorer/web`) with drug search, review-vs-FAERS signal comparison, label status, review quotes, stop reasons and drug classes; `Dockerfile` for a single image on port 7860.
 - Public demo as a free static Hugging Face Space (`medsignal.app.deploy`, ADR-0029): https://huggingface.co/spaces/brindeshwar/medsignal-explorer

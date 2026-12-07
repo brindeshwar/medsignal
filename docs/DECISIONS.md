@@ -255,3 +255,10 @@ Template:
   - The Rust server and the Dockerfile are unchanged and remain the way to run the explorer locally or on any Docker host.
 - Alternatives: Render or Koyeb free Docker hosting (runs the Rust server publicly, but needs a new account; Render sleeps when idle); paying for HF PRO (not $0); no public demo.
 - Consequences: the public demo does not execute the Rust code; the README must say that the Space is the static build and the Rust API is in the repository. Next.js prefetch requests for `index.html` routes return 404 on the static host; navigation then falls back to a full page load, which works.
+
+## ADR-0030: Technical report drafted by the agent at the owner's request
+- Date: 2026-12-07 · Status: Accepted (owner's instruction: "make you do that")
+- Context: PLAN Phase 5 asked for a 4-6 page technical report in the owner's own words. The owner chose not to write it and asked the agent to.
+- Decision: The agent drafts `reports/medsignal_report.md` from saved outputs only: every number is copied from a `reports/` file named next to it, and claims were checked against the JSON files and ADRs before publishing (two README wordings were corrected in the process). The report carries an authorship note saying it was drafted by an AI coding agent. The PDF is built reproducibly by `medsignal.app.report_pdf` (Markdown -> HTML -> headless Edge/Chrome print), so no LaTeX or new system packages are needed.
+- Alternatives: leave the report unwritten (Phase 5 incomplete); have the agent write it without disclosure (misrepresents authorship, against the spirit of AGENTS.md section 7).
+- Consequences: The owner should read the report before using it in interviews and edit anything they would phrase differently; this ADR count (30) matches the README.

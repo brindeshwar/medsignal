@@ -99,7 +99,7 @@ drug labels, shipped as an evidence explorer with open models and an honest writ
 - [x] Deploy on HF Spaces: static Space https://huggingface.co/spaces/brindeshwar/medsignal-explorer (Docker Spaces need PRO, ADR-0029)
 - [x] Dockerfile; `docker run` reproduces the app locally (Rust API + UI, ADR-0028)
 - [x] README rewritten with final results, figures, demo link
-- [ ] Technical report (`reports/medsignal_report.md` → PDF), 4-6 pages, owner's own words
+- [x] Technical report (`reports/medsignal_report.md` → PDF, 6 pages); drafted by the agent at the owner's request (ADR-0030)
 - [ ] Release `v1.0.0`; CHANGELOG updated
 
 **Acceptance:** a stranger can open the demo, understand the finding in 1 minute, and reproduce the numbers.
