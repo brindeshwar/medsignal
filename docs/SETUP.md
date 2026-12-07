@@ -8,6 +8,8 @@ D:\healthcare_sentiment\
   .venv\                 Python environment (uv)
   .cache\uv\             uv package cache            (pyproject [tool.uv] cache-dir)
   .cache\huggingface\    Hugging Face models/data    (HF_HOME in .env)
+  .cache\cargo\          Rust crates (explorer)      (CARGO_HOME, set per shell; section 7)
+  .cache\npm\            npm cache (explorer)        (npm_config_cache, set per shell; section 7)
   tools\ollama\          Ollama program              (installer /DIR flag)
   models\ollama\         Ollama model weights        (OLLAMA_MODELS user variable)
   data\raw\…             datasets
@@ -104,6 +106,25 @@ The agent prepares everything (gold sample, LLM pre-annotations for dev, task fi
 5. Repeat with project **"MedSignal gold - test"** using `tasks_test.json` (no pre-fill: test is annotated blind, ADR-0017) and `--split test`.
 
 Tips: take breaks every ~50 reviews; use *notes* for anything unclear; you can export at any time (re-importing replaces the file).
+
+## 7. Evidence explorer (Phase 5, ADR-0028)
+
+Rust (stable, via rustup) and Node.js 24 were already installed on this machine. Their caches are pointed into the
+project per shell, so crate and npm downloads stay in `.cache/`:
+
+```powershell
+$env:CARGO_HOME = "D:\healthcare_sentiment\.cache\cargo"
+$env:npm_config_cache = "D:\healthcare_sentiment\.cache\npm"
+uv run python -m medsignal.app.export                    # data bundle -> data/processed/app
+cd explorer\web; npm ci; npm run build; cd ..\..         # static UI -> explorer/web/out
+cargo run --release --manifest-path explorer/server/Cargo.toml   # API only on :8080
+$env:MEDSIGNAL_WEB = "explorer/web/out"; cargo run --release --manifest-path explorer/server/Cargo.toml   # API + UI
+```
+
+For UI work, run the server on :8080 and `npm run dev` in `explorer/web` with `NEXT_PUBLIC_API_BASE=http://localhost:8080`.
+`rustfmt` and `clippy` are not installed locally (they would go into the global toolchain); CI runs them, or use
+`docker run --rm -v ${PWD}/explorer/server:/s -w /s rust:1 sh -c "rustup component add rustfmt clippy && cargo fmt && cargo clippy --all-targets"`.
+Whole image: `docker build -t medsignal-explorer .` then `docker run --rm -p 7860:7860 medsignal-explorer`.
 
 ## 6. Optional cleanup of legacy folders
 

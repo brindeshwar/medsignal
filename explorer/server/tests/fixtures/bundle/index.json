@@ -1,0 +1,3 @@
+[{"key":"zolpidem","slug":"zolpidem","names":["Ambien","Edluar","Zolpidem"],"epc":"gamma-Aminobutyric Acid A Receptor Positive Modulator","reviews":960,"review_signals":40,"shared_signals":20,"stopped_rate":0.126,"ae_stop_rate":0.094},
+ {"key":"ethinyl estradiol / norgestimate","slug":"ethinyl-estradiol-norgestimate","names":["Sprintec","Tri-Sprintec"],"epc":"Estrogen + Progestin","reviews":5000,"review_signals":60,"shared_signals":10,"stopped_rate":0.4,"ae_stop_rate":0.38},
+ {"key":"zaleplon","slug":"zaleplon","names":["Sonata"],"epc":null,"reviews":150,"review_signals":3,"shared_signals":1,"stopped_rate":null,"ae_stop_rate":null}]

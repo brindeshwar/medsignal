@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+  MedSignal tokens. Two voices: patient reviews (teal) and FAERS reports (violet); both pass the
+  dataviz palette validator in light and dark (CVD dE >= 12). Public Sans (the US government's
+  typeface) carries the interface; Literata is reserved for what patients wrote.
+*/
+:root {
+  --paper: #f6f7f5;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --muted: #56616c;
+  --rule: #dadfdd;
+  --grid: #e8ecea;
+  --reviews: #00897b;
+  --faers: #6a4fc9;
+  --mark: #fff1c2; /* quote highlight */
+  --focus: #1d5fd1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101417;
+    --surface: #14181c;
+    --ink: #e7ebee;
+    --muted: #9aa5ae;
+    --rule: #2a3238;
+    --grid: #20272c;
+    --reviews: #2bb3a6;
+    --faers: #9a8bf0;
+    --mark: #4a3f14;
+    --focus: #7fb0ff;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-grid: var(--grid);
+  --color-reviews: var(--reviews);
+  --color-faers: var(--faers);
+  --color-mark: var(--mark);
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  --font-voice: "Literata Variable", Georgia, serif;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-text-size-adjust: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "drugs": 370,
+  "classes": 62,
+  "drug_pt_rows": 24689,
+  "rows_with_quotes": 24636,
+  "quotes": 69980,
+  "bundle_mb": 24.3,
+  "meta": {
+    "config": "configs/app.yaml",
+    "git_sha": "d1307f8",
+    "built_utc": "2026-12-07T03:53:48+00:00"
+  }
+}

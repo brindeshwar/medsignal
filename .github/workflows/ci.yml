@@ -42,3 +42,38 @@ jobs:
 
       - name: Pytest
         run: uv run pytest -m "not slow and not gpu and not network" --cov --cov-report=term-missing
+
+  explorer-server:
+    name: explorer server (Rust)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: explorer/server
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup component add clippy rustfmt
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: explorer/server
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+
+  explorer-web:
+    name: explorer web (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: explorer/web
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: explorer/web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build   # also type-checks

@@ -95,8 +95,8 @@ drug labels, shipped as an evidence explorer with open models and an honest writ
 
 ## Phase 5: Product & write-up  (~1 week; GPU ~1 h; owner 5-8 h)
 
-- [ ] Evidence explorer (Streamlit/Gradio): drug search, ADE profile vs FAERS/label, stop-reasons, review quotes, disclaimers
-- [ ] Deploy on HF Spaces (CPU; precomputed tables + small models)
+- [x] Evidence explorer (Rust API + Next.js, ADR-0028): drug search, ADE profile vs FAERS/label, stop-reasons, review quotes, disclaimers
+- [ ] Deploy on HF Spaces (Docker Space; precomputed bundle, ADR-0028)
 - [ ] Dockerfile; `docker run` reproduces the app locally
 - [ ] README rewritten with final results, figures, demo link
 - [ ] Technical report (`reports/medsignal_report.md` → PDF), 4-6 pages, owner's own words

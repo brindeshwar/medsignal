@@ -11,6 +11,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 - Tooling: uv project (`pyproject.toml`), ruff, mypy, pytest, pre-commit, GitHub Actions CI, Dependabot, issue/PR templates.
 - Package skeleton `src/medsignal` with config loading, seeding and git-SHA helpers.
 
+### Added (Phase 5)
+- Evidence explorer (ADR-0028): data bundle export (`medsignal.app.export`), Rust API server (`explorer/server`), Next.js UI (`explorer/web`) with drug search, review-vs-FAERS signal comparison, label status, review quotes, stop reasons and drug classes; `Dockerfile` for a single image on port 7860.
+
 ### Added (Phase 4)
 - MedDRA normalisation (ADR-0024): FAERS PT vocabulary (`normalization.vocab`), SapBERT linker (`normalization.link`), LLM rewrite of low-confidence mentions (`normalization.rewrite`), B-cubed scoring against CADEC expert codes (`normalization.evaluate`; test F1 0.671 [0.661, 0.680] vs 0.519 for string match), corpus-wide linking (`normalization.link_corpus`).
 - Signals (ADR-0025/0026): RxNav drug -> ingredient resolution (`signals.drugs`), cached openFDA client, FAERS counts per ingredient (`signals.faers`), PRR/ROR with 95% CIs and the Evans rule (`signals.disproportionality`), review vs FAERS vs label comparison and the pre-specified zolpidem case study (`signals.build`).
