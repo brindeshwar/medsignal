@@ -90,11 +90,69 @@ export type Meta = {
 
 // Same origin in production (the Rust server serves this app); set NEXT_PUBLIC_API_BASE in dev.
 const BASE = process.env.NEXT_PUBLIC_API_BASE ?? "";
+// Static mode (free Hugging Face static Space, ADR-0029): no server; the bundle files are served
+// under /data and search runs in the browser with the same ranking as explorer/server.
+const STATIC = process.env.NEXT_PUBLIC_STATIC === "1";
 
-export async function api<T>(path: string): Promise<T> {
-  const res = await fetch(`${BASE}/api${path}`);
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url);
   if (!res.ok) throw new Error(res.status === 404 ? "not-found" : `HTTP ${res.status}`);
   return (await res.json()) as T;
+}
+
+export async function api<T>(path: string): Promise<T> {
+  return STATIC ? staticApi<T>(path) : getJson<T>(`${BASE}/api${path}`);
+}
+
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Same ranking as `Bundle::search` in explorer/server: exact, prefix, word prefix, substring. */
+export function matchRank(name: string, q: string): number | null {
+  if (name === q) return 0;
+  if (name.startsWith(q)) return 1;
+  if (name.split(/[^\p{L}\p{N}]/u).some((w) => w.startsWith(q))) return 2;
+  if (name.includes(q)) return 3;
+  return null;
+}
+
+export function searchDrugs(index: DrugEntry[], query: string, limit: number): DrugEntry[] {
+  const q = query.trim().toLowerCase();
+  const hits: [number, DrugEntry][] = [];
+  for (const d of index) {
+    if (!q) {
+      hits.push([0, d]);
+      continue;
+    }
+    const ranks = [d.key, ...d.names]
+      .map((n) => matchRank(n.toLowerCase(), q))
+      .filter((r): r is number => r !== null);
+    if (ranks.length) hits.push([Math.min(...ranks), d]);
+  }
+  hits.sort((a, b) => a[0] - b[0] || b[1].reviews - a[1].reviews);
+  return hits.slice(0, limit).map(([, d]) => d);
+}
+
+let indexCache: Promise<DrugEntry[]> | null = null;
+
+async function staticApi<T>(path: string): Promise<T> {
+  const url = new URL(path, "http://x");
+  const parts = url.pathname.split("/").filter(Boolean);
+  if (parts[0] === "meta") return getJson<T>("/data/meta.json");
+  if (parts[0] === "drugs" && parts.length === 2) return getJson<T>(`/data/drugs/${parts[1]}.json`);
+  if (parts[0] === "drugs") {
+    indexCache ??= getJson<DrugEntry[]>("/data/index.json");
+    const limit = Math.min(Number(url.searchParams.get("limit") ?? 25), 500);
+    return searchDrugs(await indexCache, url.searchParams.get("q") ?? "", limit) as T;
+  }
+  if (parts[0] === "classes") {
+    const all = await getJson<ClassEntry[]>("/data/classes.json");
+    if (parts.length === 1) return all as T;
+    const c = all.find((x) => slugify(x.epc) === parts[1]);
+    if (!c) throw new Error("not-found");
+    return c as T;
+  }
+  throw new Error("not-found");
 }
 
 export const REASONS: Record<string, string> = {
@@ -120,4 +178,13 @@ export function pct(x: number | null | undefined, digits = 0): string {
 
 export function displayName(d: { key: string; names: string[] }): string {
   return d.key.replace(/(^|\s|\/\s)([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase());
+}
+
+/**
+ * Internal link. The Hugging Face static host serves index.html only at the site root, so in
+ * static mode "/drug/?d=x" becomes "/drug/index.html?d=x" (ADR-0029).
+ */
+export function page(path: string): string {
+  if (!STATIC) return path;
+  return path.replace(/^(\/[^?#]+\/)(?=$|[?#])/, "$1index.html");
 }

@@ -125,7 +125,7 @@ For UI work, run the server on :8080 and `npm run dev` in `explorer/web` with `N
 `rustfmt` and `clippy` are not installed locally (they would go into the global toolchain); CI runs them, or use
 `docker run --rm -v ${PWD}/explorer/server:/s -w /s rust:1 sh -c "rustup component add rustfmt clippy && cargo fmt && cargo clippy --all-targets"`.
 Whole image: `docker build -t medsignal-explorer .` then `docker run --rm -p 7860:7860 medsignal-explorer`.
-Deploy to the Hugging Face Space (rebuilds there): `uv run python -m medsignal.app.deploy --push` (dry run without `--push`).
+Deploy the static build to the Hugging Face Space: `uv run python -m medsignal.app.deploy --push` (without `--push` it only builds and stages into `.cache/space`; Docker Spaces need a paid plan, ADR-0029).
 
 ## 6. Optional cleanup of legacy folders
 

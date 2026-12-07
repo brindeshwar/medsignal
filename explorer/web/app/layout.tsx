@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { page } from "@/lib/api";
 import "@fontsource-variable/public-sans";
 import "@fontsource-variable/literata";
 import "./globals.css";
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 
 const nav = [
   { href: "/", label: "Find a drug" },
-  { href: "/classes/", label: "Drug classes" },
-  { href: "/method/", label: "How it works" },
+  { href: page("/classes/"), label: "Drug classes" },
+  { href: page("/method/"), label: "How it works" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

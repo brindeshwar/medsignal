@@ -3,22 +3,22 @@
 > **Hand-off file.** Every agent/person reads this first and updates it last (see AGENTS.md §2-3).
 > Keep "Now" short and current; append to the Session log, never rewrite history.
 
-**Current phase:** Phase 5 (product & write-up): explorer built, deployment and write-up next
-**Branches:** `feat/explorer` (PR pending)
+**Current phase:** Phase 5 (product & write-up): explorer live, write-up next
+**Branches:** `feat/static-space` (PR pending)
 **Last updated:** 2026-12-07
 
 ## Now (in progress)
 
 - Evidence explorer (ADR-0028): Rust API (`explorer/server`) + Next.js static UI (`explorer/web`) + data bundle (`medsignal.app.export`, `reports/app/export.json`: 370 drugs, 24,689 drug-PT rows, 69,980 CC BY quotes, 24 MB). One Docker image (150 MB) runs locally on :7860.
+- Live demo (static build, ADR-0029): https://huggingface.co/spaces/brindeshwar/medsignal-explorer (app: https://brindeshwar-medsignal-explorer.static.hf.space/index.html). Redeploy with `uv run python -m medsignal.app.deploy --push`.
 
 - Phase 4 merged (PR #35): MedDRA linking (ADR-0024; CADEC test B3-F1 0.671 with LLM rewrite), RxNav ingredients (ADR-0025), FAERS + review PRR/ROR, label check, zolpidem case study (ADR-0026). Numbers in `reports/normalization/` and `reports/signals/`.
 - Student models published (public, CC BY-NC 4.0, cards generated from `reports/student/`): https://huggingface.co/brindeshwar/medsignal-ade-span-bioclinical-modernbert and https://huggingface.co/brindeshwar/medsignal-review-labels-bioclinical-modernbert
 
 ## Next (ordered)
 
-1. Deploy the image as a Hugging Face Docker Space (needs owner OK: it publishes review quotes, CC BY 4.0 with attribution).
-2. README rewrite with final numbers, figures and demo link; technical report (owner's own words); release v1.0.0.
-3. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug.
+1. README rewrite with final numbers, figures and demo link; technical report (owner's own words); release v1.0.0.
+2. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug. Seen in the app: "Candida sepsis" among SGLT2 inhibitor stops (14 reviews) is almost certainly yeast infections mislinked.
 
 ## Blockers / waiting on owner
 
@@ -155,3 +155,5 @@
 - Rust server (axum): search over ingredient and brand names, per-drug and per-class JSON, static UI, gzip; 4 tests; rustfmt/clippy run in Docker and CI (not installed globally). Next.js 16 static export: home with the live zolpidem case study, drug page (review vs FAERS PRR intervals per MedDRA term, label status, expandable quotes, stop reasons, top FAERS terms), class list and pages, method and limitations page. Checked in the browser in light, dark, desktop and mobile.
 - CI gains Rust (fmt, clippy, test) and web (lint, build) jobs.
 - Seen in the quotes: "wake up throughout nite" linked to SOMNAMBULISM, a linking error the app shows openly (ADR-0024 weakness).
+- Merged PR #38. HF refused a Docker Space (HTTP 402, PRO required); owner chose a free static Space (ADR-0029). Static mode in the UI (bundle under /data, in-browser search with the server's ranking, file links because the host serves index.html only at the root). Deployed and checked live: search, drug, class and method pages work; the only console errors are harmless prefetch 404s.
+- Replaced the "Sprintec" example: reviews of it are filed under the generic name, so the brand is not searchable. Examples are now Ambien, Mirena, Lisinopril, Jardiance, Zoloft.

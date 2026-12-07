@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ### Added (Phase 5)
 - Evidence explorer (ADR-0028): data bundle export (`medsignal.app.export`), Rust API server (`explorer/server`), Next.js UI (`explorer/web`) with drug search, review-vs-FAERS signal comparison, label status, review quotes, stop reasons and drug classes; `Dockerfile` for a single image on port 7860.
+- Public demo as a free static Hugging Face Space (`medsignal.app.deploy`, ADR-0029): https://huggingface.co/spaces/brindeshwar/medsignal-explorer
 
 ### Added (Phase 4)
 - MedDRA normalisation (ADR-0024): FAERS PT vocabulary (`normalization.vocab`), SapBERT linker (`normalization.link`), LLM rewrite of low-confidence mentions (`normalization.rewrite`), B-cubed scoring against CADEC expert codes (`normalization.evaluate`; test F1 0.671 [0.661, 0.680] vs 0.519 for string match), corpus-wide linking (`normalization.link_corpus`).

@@ -1,12 +1,13 @@
-"""Deploy the evidence explorer as a Hugging Face Docker Space (ADR-0028).
+"""Deploy the evidence explorer as a free static Hugging Face Space (ADR-0029).
 
 Usage:
-    uv run python -m medsignal.app.deploy --config configs/app.yaml          # dry run: list files
-    uv run python -m medsignal.app.deploy --config configs/app.yaml --push   # create/update the Space
+    uv run python -m medsignal.app.deploy --config configs/app.yaml          # build + stage only
+    uv run python -m medsignal.app.deploy --config configs/app.yaml --push   # also upload
 
-The Space builds the repository's Dockerfile itself, so the upload is the Docker build context: the
-explorer sources and the exported data bundle (run ``medsignal.app.export`` first). Everything goes
-in one commit so the Space rebuilds once. Needs ``HF_TOKEN`` with write access in ``.env``.
+Docker Spaces need a paid plan (checked 2026-12-07: HTTP 402), so the public demo is the Next.js
+static export in static mode (``NEXT_PUBLIC_STATIC=1``): it reads the bundle files from ``/data``
+and searches in the browser, with the same ranking as the Rust server. Run
+``medsignal.app.export`` first. Needs Node.js/npm locally and ``HF_TOKEN`` (write) in ``.env``.
 """
 
 from __future__ import annotations
@@ -14,6 +15,8 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -23,13 +26,13 @@ log = logging.getLogger(__name__)
 
 
 def space_readme(space: dict[str, Any], project_url: str, sha: str) -> str:
-    """Space card: Docker SDK front matter, what the app is, licence and disclaimer."""
+    """Space card: static SDK front matter, what the app is, licence and disclaimer."""
     return f"""---
 title: {space["title"]}
 colorFrom: green
 colorTo: purple
-sdk: docker
-app_port: 7860
+sdk: static
+app_file: index.html
 pinned: false
 license: cc-by-4.0
 short_description: {space["short_description"]}
@@ -43,7 +46,8 @@ FDA FAERS reports and drug labels, with the review quotes behind every number.
 **Research prototype, not medical advice.** Signals are hypotheses from self-selected reviews and
 spontaneous reports; neither shows that a drug causes an effect.
 
-Code, methods and limitations: {project_url} (built from commit `{sha}`).
+Code, methods and limitations: {project_url} (built from commit `{sha}`). This Space is the static
+build of the explorer; the repository also has the Rust API server and a Dockerfile.
 
 Review quotes come from the DrugRev dataset (Mendeley Data, doi:10.17632/64cc5w5dxy.1, CC BY 4.0;
 reviews originally posted on Drugs.com). Adverse event reports: FDA FAERS via openFDA. Drug classes:
@@ -51,10 +55,43 @@ NLM RxClass.
 """
 
 
-def collect(root: Path, patterns: list[str]) -> list[Path]:
-    """Files under ``root`` matching any glob pattern, sorted, without duplicates."""
-    files = {p for pat in patterns for p in root.glob(pat) if p.is_file()}
-    return sorted(files, key=lambda p: p.as_posix())
+def add_prefetch_aliases(root: Path) -> int:
+    """Copy ``x/__next.p/__PAGE__.txt`` to ``x/__next.p.__PAGE__.txt``, the name Next.js requests.
+
+    The static export and the client disagree on this path (see ADR-0028); the Rust server rewrites
+    it, a static host cannot, so the file is duplicated instead.
+    """
+    n = 0
+    for f in root.rglob("__PAGE__.txt"):
+        if f.parent.name.startswith("__next."):
+            shutil.copyfile(f, f.parent.parent / f"{f.parent.name}.__PAGE__.txt")
+            n += 1
+    return n
+
+
+def build_static_site(web_dir: Path) -> Path:
+    """``npm ci`` + static-mode ``next build``; returns the export directory."""
+    env = {
+        **os.environ,
+        "NEXT_PUBLIC_STATIC": "1",
+        "NEXT_TELEMETRY_DISABLED": "1",
+        "npm_config_cache": str(PROJECT_ROOT / ".cache" / "npm"),
+    }
+    npm = shutil.which("npm") or "npm"
+    for cmd in ([npm, "ci", "--no-audit", "--no-fund"], [npm, "run", "build"]):
+        log.info("$ %s", " ".join(cmd[1:]))
+        subprocess.run(cmd, cwd=web_dir, env=env, check=True)
+    return web_dir / "out"
+
+
+def stage(out: Path, bundle: Path, dest: Path, readme: str) -> int:
+    """Assemble the Space: the export at the root, the bundle under ``data/``, and the card."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(out, dest)
+    shutil.copytree(bundle, dest / "data")
+    (dest / "README.md").write_text(readme, encoding="utf-8", newline="\n")
+    return add_prefetch_aliases(dest)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -66,28 +103,33 @@ def main(argv: list[str] | None = None) -> int:
     load_env()
     cfg = load_config(args.config)
     space = cfg["space"]
-    files = collect(PROJECT_ROOT, list(space["include"]))
-    bundle = PROJECT_ROOT / cfg["out_dir"] / "index.json"
-    if not bundle.exists():
+    bundle = PROJECT_ROOT / cfg["out_dir"]
+    if not (bundle / "index.json").exists():
         raise SystemExit("no bundle: run `uv run python -m medsignal.app.export` first")
-    size = sum(f.stat().st_size for f in files)
-    log.info("%s files, %.1f MB", len(files), size / 1e6)
+
+    sha = git_sha()
+    out = build_static_site(PROJECT_ROOT / space["web_dir"])
+    dest = PROJECT_ROOT / space["stage_dir"]
+    aliases = stage(out, bundle, dest, space_readme(space, space["project_url"], sha))
+    files = [p for p in dest.rglob("*") if p.is_file()]
+    size = sum(p.stat().st_size for p in files) / 1e6
+    log.info(
+        "staged %s files (%.1f MB, %s prefetch aliases) in %s", len(files), size, aliases, dest
+    )
     if not args.push:
-        for f in files[:40]:
-            log.info("  %s", f.relative_to(PROJECT_ROOT).as_posix())
         return 0
 
-    from huggingface_hub import CommitOperationAdd, HfApi
+    from huggingface_hub import HfApi
 
     api = HfApi(token=os.environ.get("HF_TOKEN"))
     repo = f"{api.whoami()['name']}/{space['repo']}"
-    api.create_repo(repo, repo_type="space", space_sdk="docker", private=False, exist_ok=True)
-    sha = git_sha()
-    readme = space_readme(space, "https://github.com/brindeshwar/medsignal", sha)
-    ops = [CommitOperationAdd("README.md", readme.encode("utf-8"))]
-    ops += [CommitOperationAdd(f.relative_to(PROJECT_ROOT).as_posix(), str(f)) for f in files]
-    info = api.create_commit(
-        repo, operations=ops, repo_type="space", commit_message=f"Deploy explorer from {sha}"
+    api.create_repo(repo, repo_type="space", space_sdk="static", private=False, exist_ok=True)
+    info = api.upload_folder(
+        repo_id=repo,
+        repo_type="space",
+        folder_path=dest,
+        delete_patterns="*",  # replace the previous deploy entirely
+        commit_message=f"Deploy explorer from {sha}",
     )
     log.info("pushed %s: %s", repo, info.commit_url)
     log.info("app: https://huggingface.co/spaces/%s", repo)

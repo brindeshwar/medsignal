@@ -6,9 +6,8 @@ import { useEffect, useMemo, useState } from "react";
 import { DrugSearch } from "@/components/DrugSearch";
 import { SignalLadder } from "@/components/SignalLadder";
 import { StopReasons } from "@/components/StopReasons";
-import { api, displayName, pct, ptLabel, type DrugDetail, type SignalRow } from "@/lib/api";
+import { api, slugify, displayName, pct, ptLabel, type DrugDetail, type SignalRow, page } from "@/lib/api";
 
-const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const FILTERS: { id: string; label: string; keep: (r: SignalRow) => boolean }[] = [
   { id: "signals", label: "Review signals", keep: (r) => r.rev_signal_evans },
@@ -82,7 +81,7 @@ export function DrugView() {
           {d.epc && (
             <p className="mt-1 text-[15px]">
               Class:{" "}
-              <Link className="underline" href={`/class/?c=${slugify(d.epc)}`}>
+              <Link className="underline" href={page(`/class/?c=${slugify(d.epc)}`)}>
                 {d.epc}
               </Link>
             </p>
