@@ -54,7 +54,7 @@ NLM RxClass.
 def collect(root: Path, patterns: list[str]) -> list[Path]:
     """Files under ``root`` matching any glob pattern, sorted, without duplicates."""
     files = {p for pat in patterns for p in root.glob(pat) if p.is_file()}
-    return sorted(files)
+    return sorted(files, key=lambda p: p.as_posix())
 
 
 def main(argv: list[str] | None = None) -> int:

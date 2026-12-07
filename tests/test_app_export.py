@@ -72,7 +72,10 @@ def test_deploy_collect_and_space_card(tmp_path) -> None:  # type: ignore[no-unt
     (tmp_path / "a" / "b" / "x.json").write_text("{}")
     (tmp_path / "Dockerfile").write_text("FROM x")
     files = collect(tmp_path, ["Dockerfile", "a/**/*", "Dockerfile"])
-    assert [f.relative_to(tmp_path).as_posix() for f in files] == ["Dockerfile", "a/b/x.json"]
+    assert [f.relative_to(tmp_path).as_posix() for f in files] == [
+        "Dockerfile",
+        "a/b/x.json",
+    ]  # sorted by POSIX path
     card = space_readme({"title": "T", "short_description": "S"}, "https://example.org", "abc123")
     assert card.startswith("---\n") and "sdk: docker" in card and "app_port: 7860" in card
     assert "not medical advice" in card and "abc123" in card
