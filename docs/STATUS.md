@@ -3,8 +3,8 @@
 > **Hand-off file.** Every agent/person reads this first and updates it last (see AGENTS.md §2-3).
 > Keep "Now" short and current; append to the Session log, never rewrite history.
 
-**Current phase:** Phase 4 (normalisation & signals) nearly done; Phase 5 (app, write-up) next
-**Branches:** none open
+**Current phase:** Phase 4 complete; Phase 5 (evidence explorer, write-up) next
+**Branches:** `feat/stop-profiles` (PR pending)
 **Last updated:** 2026-12-07
 
 ## Now (in progress)
@@ -14,9 +14,8 @@
 
 ## Next (ordered)
 
-1. Discontinuation-reason profiles per drug and per drug class (last open Phase 4 item).
-2. Phase 5: evidence explorer (per-drug ADE profile vs FAERS/label, review quotes, disclaimers), HF Space, README rewrite, report.
-3. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug.
+1. Phase 5: evidence explorer (per-drug ADE profile vs FAERS/label, review quotes, disclaimers), HF Space, README rewrite, report.
+2. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug.
 
 ## Blockers / waiting on owner
 
@@ -145,3 +144,4 @@
 - Model cards (`extraction.publish`) generated from the reports. Ollama stopped after the LLM steps.
 - Lesson recorded: a question from the owner ("ollama is down?") is not an instruction to act.
 - Merged PR #35 (Phase 4). Published both student models to the HF Hub (checked anonymously: public, weights + cards present).
+- Stop-reason profiles (ADR-0027): 49,925 of 221,552 reviews stopped/planned; adverse event 88.3% of stops. Classes from RxClass (315/370 ingredients; openFDA labels gave 159). ACE inhibitor -> cough, SGLT2 -> candida, statins -> muscle as sanity checks. Phase 4 complete.

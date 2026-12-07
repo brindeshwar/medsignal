@@ -32,3 +32,13 @@ case_study:
     - HEADACHE          # control
     - DIZZINESS         # control
     - SOMNOLENCE        # control
+
+stop_profiles:                # discontinuation-reason profiles (medsignal.signals.stop_profiles)
+  labels: data/processed/student/review_labels.parquet
+  reasons: [adverse_event, lack_of_efficacy, cost_access, convenience, course_completed,
+            pregnancy_related, clinician_decision, other]
+  top_pts: 5                  # PTs listed per drug/class among adverse-event stops
+  min_class_ingredients: 2    # a class needs >= 2 ingredients to be reported as a class
+  min_stops: 50               # a group needs >= 50 stopped reviews to be ranked by reason share
+  report_top: 15
+  report: reports/signals/stop_profiles.json

@@ -60,8 +60,8 @@ def on_label(pt: str, label_text: str) -> bool:
     )
 
 
-def fetch_label_text(client: OpenFDAClient, ingredient: str) -> str:
-    """Adverse-reaction and warning sections of the most recent label for the ingredient."""
+def fetch_label(client: OpenFDAClient, ingredient: str) -> dict[str, Any]:
+    """Most recent openFDA label whose generic name is exactly this ingredient set ({} if none)."""
     parts = ingredient_parts(ingredient)
     search = " AND ".join(f"openfda.generic_name:{quote(p)}" for p in parts)
     res = client.get(
@@ -70,8 +70,15 @@ def fetch_label_text(client: OpenFDAClient, ingredient: str) -> str:
     for label in res.get("results", []):
         names = " ".join(label.get("openfda", {}).get("generic_name", [])).upper()
         if all(p in names for p in parts) and (" AND " in names) == (len(parts) > 1):
-            return " ".join(" ".join(label.get(s, [])) for s in LABEL_SECTIONS)
-    return ""
+            found: dict[str, Any] = label
+            return found
+    return {}
+
+
+def fetch_label_text(client: OpenFDAClient, ingredient: str) -> str:
+    """Adverse-reaction and warning sections of the most recent label for the ingredient."""
+    label = fetch_label(client, ingredient)
+    return " ".join(" ".join(label.get(s, [])) for s in LABEL_SECTIONS)
 
 
 def review_signals(
