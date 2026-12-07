@@ -1,0 +1,1648 @@
+{
+  "ingredients": 370,
+  "ingredients_with_epc": 315,
+  "classes_reported": 62,
+  "reviews": 221552,
+  "stopped_or_planned": 49925,
+  "reason_shares_of_stops": {
+    "adverse_event": 0.8826,
+    "other": 0.0496,
+    "lack_of_efficacy": 0.0445,
+    "cost_access": 0.0158,
+    "course_completed": 0.0158,
+    "clinician_decision": 0.001,
+    "convenience": 0.0001
+  },
+  "top_drugs_by_ae_stop_rate_lower_bound": [
+    {
+      "ingredient": "etonogestrel",
+      "reviews": 6211,
+      "stopped": 2654,
+      "stopped_rate": 0.4273,
+      "stopped_lo": 0.4151,
+      "stopped_hi": 0.4397,
+      "ae_stop_rate": 0.3991,
+      "ae_stop_lo": 0.387,
+      "ae_stop_hi": 0.4114,
+      "share_adverse_event": 0.9341,
+      "share_lack_of_efficacy": 0.0026,
+      "share_cost_access": 0.0041,
+      "top_quit_pts": [
+        [
+          "WEIGHT INCREASED",
+          853
+        ],
+        [
+          "MOOD SWINGS",
+          802
+        ],
+        [
+          "HAEMORRHAGE",
+          480
+        ],
+        [
+          "ANXIETY",
+          321
+        ],
+        [
+          "ACNE",
+          307
+        ]
+      ]
+    },
+    {
+      "ingredient": "ethinyl estradiol / norethindrone",
+      "reviews": 7022,
+      "stopped": 2926,
+      "stopped_rate": 0.4167,
+      "stopped_lo": 0.4052,
+      "stopped_hi": 0.4283,
+      "ae_stop_rate": 0.3983,
+      "ae_stop_lo": 0.3869,
+      "ae_stop_hi": 0.4098,
+      "share_adverse_event": 0.9559,
+      "share_lack_of_efficacy": 0.0038,
+      "share_cost_access": 0.014,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          746
+        ],
+        [
+          "WEIGHT INCREASED",
+          612
+        ],
+        [
+          "ANXIETY",
+          518
+        ],
+        [
+          "NAUSEA",
+          467
+        ],
+        [
+          "MUSCLE CRAMP",
+          403
+        ]
+      ]
+    },
+    {
+      "ingredient": "medroxyprogesterone",
+      "reviews": 2237,
+      "stopped": 942,
+      "stopped_rate": 0.4211,
+      "stopped_lo": 0.4008,
+      "stopped_hi": 0.4417,
+      "ae_stop_rate": 0.3911,
+      "ae_stop_lo": 0.3711,
+      "ae_stop_hi": 0.4115,
+      "share_adverse_event": 0.9289,
+      "share_lack_of_efficacy": 0.0085,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "HAEMORRHAGE",
+          234
+        ],
+        [
+          "WEIGHT INCREASED",
+          213
+        ],
+        [
+          "MOOD SWINGS",
+          179
+        ],
+        [
+          "MUSCLE CRAMP",
+          123
+        ],
+        [
+          "VAGINAL HAEMORRHAGE",
+          120
+        ]
+      ]
+    },
+    {
+      "ingredient": "ethinyl estradiol / etonogestrel",
+      "reviews": 1345,
+      "stopped": 582,
+      "stopped_rate": 0.4327,
+      "stopped_lo": 0.4065,
+      "stopped_hi": 0.4593,
+      "ae_stop_rate": 0.3963,
+      "ae_stop_lo": 0.3705,
+      "ae_stop_hi": 0.4227,
+      "share_adverse_event": 0.9158,
+      "share_lack_of_efficacy": 0.0,
+      "share_cost_access": 0.0189,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          134
+        ],
+        [
+          "WEIGHT INCREASED",
+          96
+        ],
+        [
+          "ANXIETY",
+          90
+        ],
+        [
+          "LIBIDO DECREASED",
+          80
+        ],
+        [
+          "DEPRESSED MOOD",
+          74
+        ]
+      ]
+    },
+    {
+      "ingredient": "drospirenone / ethinyl estradiol",
+      "reviews": 2628,
+      "stopped": 1062,
+      "stopped_rate": 0.4041,
+      "stopped_lo": 0.3855,
+      "stopped_hi": 0.423,
+      "ae_stop_rate": 0.387,
+      "ae_stop_lo": 0.3685,
+      "ae_stop_hi": 0.4058,
+      "share_adverse_event": 0.9576,
+      "share_lack_of_efficacy": 0.0122,
+      "share_cost_access": 0.0094,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          216
+        ],
+        [
+          "ANXIETY",
+          198
+        ],
+        [
+          "DEPRESSED MOOD",
+          171
+        ],
+        [
+          "WEIGHT INCREASED",
+          157
+        ],
+        [
+          "NAUSEA",
+          106
+        ]
+      ]
+    },
+    {
+      "ingredient": "ethinyl estradiol / norgestimate",
+      "reviews": 5357,
+      "stopped": 2125,
+      "stopped_rate": 0.3967,
+      "stopped_lo": 0.3837,
+      "stopped_hi": 0.4098,
+      "ae_stop_rate": 0.3786,
+      "ae_stop_lo": 0.3657,
+      "ae_stop_hi": 0.3916,
+      "share_adverse_event": 0.9544,
+      "share_lack_of_efficacy": 0.0089,
+      "share_cost_access": 0.0056,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          503
+        ],
+        [
+          "NAUSEA",
+          480
+        ],
+        [
+          "WEIGHT INCREASED",
+          386
+        ],
+        [
+          "ANXIETY",
+          343
+        ],
+        [
+          "DEPRESSED MOOD",
+          260
+        ]
+      ]
+    },
+    {
+      "ingredient": "ethinyl estradiol / levonorgestrel",
+      "reviews": 4721,
+      "stopped": 1865,
+      "stopped_rate": 0.395,
+      "stopped_lo": 0.3812,
+      "stopped_hi": 0.4091,
+      "ae_stop_rate": 0.3758,
+      "ae_stop_lo": 0.3621,
+      "ae_stop_hi": 0.3897,
+      "share_adverse_event": 0.9512,
+      "share_lack_of_efficacy": 0.0054,
+      "share_cost_access": 0.0064,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          426
+        ],
+        [
+          "WEIGHT INCREASED",
+          414
+        ],
+        [
+          "NAUSEA",
+          283
+        ],
+        [
+          "MUSCLE CRAMP",
+          262
+        ],
+        [
+          "ACNE",
+          238
+        ]
+      ]
+    },
+    {
+      "ingredient": "desogestrel / ethinyl estradiol",
+      "reviews": 1478,
+      "stopped": 566,
+      "stopped_rate": 0.3829,
+      "stopped_lo": 0.3585,
+      "stopped_hi": 0.408,
+      "ae_stop_rate": 0.3714,
+      "ae_stop_lo": 0.3472,
+      "ae_stop_hi": 0.3964,
+      "share_adverse_event": 0.97,
+      "share_lack_of_efficacy": 0.0035,
+      "share_cost_access": 0.0053,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          164
+        ],
+        [
+          "WEIGHT INCREASED",
+          112
+        ],
+        [
+          "NAUSEA",
+          98
+        ],
+        [
+          "LIBIDO DECREASED",
+          84
+        ],
+        [
+          "MUSCLE CRAMP",
+          81
+        ]
+      ]
+    },
+    {
+      "ingredient": "norethindrone",
+      "reviews": 1409,
+      "stopped": 541,
+      "stopped_rate": 0.384,
+      "stopped_lo": 0.3589,
+      "stopped_hi": 0.4096,
+      "ae_stop_rate": 0.3648,
+      "ae_stop_lo": 0.3401,
+      "ae_stop_hi": 0.3903,
+      "share_adverse_event": 0.9501,
+      "share_lack_of_efficacy": 0.0148,
+      "share_cost_access": 0.0018,
+      "top_quit_pts": [
+        [
+          "WEIGHT INCREASED",
+          102
+        ],
+        [
+          "MUSCLE CRAMP",
+          98
+        ],
+        [
+          "MOOD SWINGS",
+          93
+        ],
+        [
+          "ACNE",
+          71
+        ],
+        [
+          "HAEMORRHAGE",
+          65
+        ]
+      ]
+    },
+    {
+      "ingredient": "prochlorperazine",
+      "reviews": 410,
+      "stopped": 159,
+      "stopped_rate": 0.3878,
+      "stopped_lo": 0.3419,
+      "stopped_hi": 0.4358,
+      "ae_stop_rate": 0.3854,
+      "ae_stop_lo": 0.3395,
+      "ae_stop_hi": 0.4333,
+      "share_adverse_event": 0.9937,
+      "share_lack_of_efficacy": 0.0,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "ANXIETY",
+          55
+        ],
+        [
+          "PANIC ATTACK",
+          36
+        ],
+        [
+          "RESTLESSNESS",
+          35
+        ],
+        [
+          "NAUSEA",
+          21
+        ],
+        [
+          "AGITATION",
+          13
+        ]
+      ]
+    },
+    {
+      "ingredient": "famotidine",
+      "reviews": 151,
+      "stopped": 66,
+      "stopped_rate": 0.4371,
+      "stopped_lo": 0.3605,
+      "stopped_hi": 0.5168,
+      "ae_stop_rate": 0.404,
+      "ae_stop_lo": 0.329,
+      "ae_stop_hi": 0.4837,
+      "share_adverse_event": 0.9242,
+      "share_lack_of_efficacy": 0.0303,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "ANXIETY",
+          21
+        ],
+        [
+          "STOMACH DISCOMFORT",
+          12
+        ],
+        [
+          "PALPITATIONS",
+          11
+        ],
+        [
+          "PANIC ATTACK",
+          11
+        ],
+        [
+          "HEADACHE",
+          10
+        ]
+      ]
+    },
+    {
+      "ingredient": "trimethoprim",
+      "reviews": 170,
+      "stopped": 68,
+      "stopped_rate": 0.4,
+      "stopped_lo": 0.3294,
+      "stopped_hi": 0.4751,
+      "ae_stop_rate": 0.3941,
+      "ae_stop_lo": 0.3238,
+      "ae_stop_hi": 0.4691,
+      "share_adverse_event": 0.9853,
+      "share_lack_of_efficacy": 0.0,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "ANXIETY",
+          16
+        ],
+        [
+          "HEADACHE",
+          16
+        ],
+        [
+          "NAUSEA",
+          16
+        ],
+        [
+          "TREMOR",
+          13
+        ],
+        [
+          "TENSION HEADACHE",
+          10
+        ]
+      ]
+    },
+    {
+      "ingredient": "brimonidine",
+      "reviews": 368,
+      "stopped": 145,
+      "stopped_rate": 0.394,
+      "stopped_lo": 0.3454,
+      "stopped_hi": 0.4448,
+      "ae_stop_rate": 0.3696,
+      "ae_stop_lo": 0.3218,
+      "ae_stop_hi": 0.42,
+      "share_adverse_event": 0.9379,
+      "share_lack_of_efficacy": 0.0276,
+      "share_cost_access": 0.0414,
+      "top_quit_pts": [
+        [
+          "FLUSHING",
+          22
+        ],
+        [
+          "SWELLING FACE",
+          17
+        ],
+        [
+          "BURNING SENSATION",
+          13
+        ],
+        [
+          "PALLOR",
+          12
+        ],
+        [
+          "FACE LIFT",
+          10
+        ]
+      ]
+    },
+    {
+      "ingredient": "nitrofurantoin",
+      "reviews": 1661,
+      "stopped": 612,
+      "stopped_rate": 0.3685,
+      "stopped_lo": 0.3456,
+      "stopped_hi": 0.3919,
+      "ae_stop_rate": 0.3438,
+      "ae_stop_lo": 0.3213,
+      "ae_stop_hi": 0.3669,
+      "share_adverse_event": 0.933,
+      "share_lack_of_efficacy": 0.031,
+      "share_cost_access": 0.0033,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          204
+        ],
+        [
+          "HEADACHE",
+          143
+        ],
+        [
+          "FATIGUE",
+          107
+        ],
+        [
+          "CHILLS",
+          98
+        ],
+        [
+          "DIZZINESS",
+          90
+        ]
+      ]
+    },
+    {
+      "ingredient": "scopolamine",
+      "reviews": 194,
+      "stopped": 82,
+      "stopped_rate": 0.4227,
+      "stopped_lo": 0.3553,
+      "stopped_hi": 0.493,
+      "ae_stop_rate": 0.3866,
+      "ae_stop_lo": 0.3209,
+      "ae_stop_hi": 0.4567,
+      "share_adverse_event": 0.9146,
+      "share_lack_of_efficacy": 0.0122,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "DIZZINESS",
+          32
+        ],
+        [
+          "VISION BLURRED",
+          32
+        ],
+        [
+          "NAUSEA",
+          25
+        ],
+        [
+          "DRY MOUTH",
+          20
+        ],
+        [
+          "MYDRIASIS",
+          12
+        ]
+      ]
+    }
+  ],
+  "top_classes_by_ae_stop_rate_lower_bound": [
+    {
+      "epc": "Estrogen + Progestin",
+      "reviews": 23393,
+      "stopped": 9406,
+      "stopped_rate": 0.4021,
+      "stopped_lo": 0.3958,
+      "stopped_hi": 0.4084,
+      "ae_stop_rate": 0.3829,
+      "ae_stop_lo": 0.3767,
+      "ae_stop_hi": 0.3892,
+      "share_adverse_event": 0.9524,
+      "share_lack_of_efficacy": 0.0061,
+      "share_cost_access": 0.0099,
+      "top_quit_pts": [
+        [
+          "MOOD SWINGS",
+          2254
+        ],
+        [
+          "WEIGHT INCREASED",
+          1814
+        ],
+        [
+          "NAUSEA",
+          1580
+        ],
+        [
+          "ANXIETY",
+          1478
+        ],
+        [
+          "MUSCLE CRAMP",
+          1181
+        ]
+      ]
+    },
+    {
+      "epc": "HMG-CoA Reductase Inhibitor",
+      "reviews": 579,
+      "stopped": 214,
+      "stopped_rate": 0.3696,
+      "stopped_lo": 0.3313,
+      "stopped_hi": 0.4097,
+      "ae_stop_rate": 0.3592,
+      "ae_stop_lo": 0.3212,
+      "ae_stop_hi": 0.3991,
+      "share_adverse_event": 0.972,
+      "share_lack_of_efficacy": 0.014,
+      "share_cost_access": 0.0047,
+      "top_quit_pts": [
+        [
+          "MUSCLE DISCOMFORT",
+          28
+        ],
+        [
+          "MUSCLE CRAMP",
+          24
+        ],
+        [
+          "DIZZINESS",
+          23
+        ],
+        [
+          "FATIGUE",
+          23
+        ],
+        [
+          "MUSCULAR WEAKNESS",
+          20
+        ]
+      ]
+    },
+    {
+      "epc": "Progestin",
+      "reviews": 19975,
+      "stopped": 6075,
+      "stopped_rate": 0.3041,
+      "stopped_lo": 0.2978,
+      "stopped_hi": 0.3105,
+      "ae_stop_rate": 0.2827,
+      "ae_stop_lo": 0.2765,
+      "ae_stop_hi": 0.2889,
+      "share_adverse_event": 0.9294,
+      "share_lack_of_efficacy": 0.0099,
+      "share_cost_access": 0.0049,
+      "top_quit_pts": [
+        [
+          "WEIGHT INCREASED",
+          1561
+        ],
+        [
+          "MOOD SWINGS",
+          1349
+        ],
+        [
+          "MUSCLE CRAMP",
+          1088
+        ],
+        [
+          "HAEMORRHAGE",
+          1033
+        ],
+        [
+          "ACNE",
+          651
+        ]
+      ]
+    },
+    {
+      "epc": "Angiotensin Converting Enzyme Inhibitor",
+      "reviews": 666,
+      "stopped": 212,
+      "stopped_rate": 0.3183,
+      "stopped_lo": 0.2841,
+      "stopped_hi": 0.3547,
+      "ae_stop_rate": 0.3093,
+      "ae_stop_lo": 0.2754,
+      "ae_stop_hi": 0.3454,
+      "share_adverse_event": 0.9717,
+      "share_lack_of_efficacy": 0.0094,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "PRODUCTIVE COUGH",
+          48
+        ],
+        [
+          "COUGH",
+          39
+        ],
+        [
+          "DIZZINESS",
+          36
+        ],
+        [
+          "FATIGUE",
+          23
+        ],
+        [
+          "HEADACHE",
+          19
+        ]
+      ]
+    },
+    {
+      "epc": "Sodium-Glucose Cotransporter 2 Inhibitor",
+      "reviews": 692,
+      "stopped": 225,
+      "stopped_rate": 0.3251,
+      "stopped_lo": 0.2913,
+      "stopped_hi": 0.3609,
+      "ae_stop_rate": 0.3078,
+      "ae_stop_lo": 0.2746,
+      "ae_stop_hi": 0.3432,
+      "share_adverse_event": 0.9467,
+      "share_lack_of_efficacy": 0.0267,
+      "share_cost_access": 0.0311,
+      "top_quit_pts": [
+        [
+          "CANDIDA INFECTION",
+          30
+        ],
+        [
+          "THIRST",
+          22
+        ],
+        [
+          "DIZZINESS",
+          20
+        ],
+        [
+          "FATIGUE",
+          20
+        ],
+        [
+          "CANDIDA SEPSIS",
+          14
+        ]
+      ]
+    },
+    {
+      "epc": "Proton Pump Inhibitor",
+      "reviews": 1403,
+      "stopped": 456,
+      "stopped_rate": 0.325,
+      "stopped_lo": 0.301,
+      "stopped_hi": 0.35,
+      "ae_stop_rate": 0.2965,
+      "ae_stop_lo": 0.2732,
+      "ae_stop_hi": 0.3209,
+      "share_adverse_event": 0.9123,
+      "share_lack_of_efficacy": 0.0285,
+      "share_cost_access": 0.0197,
+      "top_quit_pts": [
+        [
+          "ANXIETY",
+          94
+        ],
+        [
+          "DIZZINESS",
+          72
+        ],
+        [
+          "NAUSEA",
+          65
+        ],
+        [
+          "STOMACH DISCOMFORT",
+          60
+        ],
+        [
+          "HEADACHE",
+          58
+        ]
+      ]
+    },
+    {
+      "epc": "Azole Antifungal",
+      "reviews": 6019,
+      "stopped": 1641,
+      "stopped_rate": 0.2726,
+      "stopped_lo": 0.2615,
+      "stopped_hi": 0.284,
+      "ae_stop_rate": 0.2638,
+      "ae_stop_lo": 0.2529,
+      "ae_stop_hi": 0.2751,
+      "share_adverse_event": 0.9677,
+      "share_lack_of_efficacy": 0.0146,
+      "share_cost_access": 0.0061,
+      "top_quit_pts": [
+        [
+          "BURNING SENSATION",
+          752
+        ],
+        [
+          "PRURITUS",
+          689
+        ],
+        [
+          "PAIN",
+          287
+        ],
+        [
+          "THERMAL BURN",
+          135
+        ],
+        [
+          "VULVOVAGINAL BURNING SENSATION",
+          103
+        ]
+      ]
+    },
+    {
+      "epc": "Fluoroquinolone Antibacterial",
+      "reviews": 1745,
+      "stopped": 503,
+      "stopped_rate": 0.2883,
+      "stopped_lo": 0.2675,
+      "stopped_hi": 0.31,
+      "ae_stop_rate": 0.2711,
+      "ae_stop_lo": 0.2507,
+      "ae_stop_hi": 0.2924,
+      "share_adverse_event": 0.9404,
+      "share_lack_of_efficacy": 0.0179,
+      "share_cost_access": 0.004,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          65
+        ],
+        [
+          "DIZZINESS",
+          58
+        ],
+        [
+          "PAIN",
+          50
+        ],
+        [
+          "HEADACHE",
+          43
+        ],
+        [
+          "ANXIETY",
+          42
+        ]
+      ]
+    },
+    {
+      "epc": "Serotonin and Norepinephrine Reuptake Inhibitor",
+      "reviews": 6459,
+      "stopped": 1808,
+      "stopped_rate": 0.2799,
+      "stopped_lo": 0.2691,
+      "stopped_hi": 0.291,
+      "ae_stop_rate": 0.2451,
+      "ae_stop_lo": 0.2347,
+      "ae_stop_hi": 0.2557,
+      "share_adverse_event": 0.8756,
+      "share_lack_of_efficacy": 0.0426,
+      "share_cost_access": 0.0122,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          328
+        ],
+        [
+          "DIZZINESS",
+          209
+        ],
+        [
+          "ANXIETY",
+          192
+        ],
+        [
+          "FATIGUE",
+          176
+        ],
+        [
+          "WITHDRAWAL SYNDROME",
+          166
+        ]
+      ]
+    },
+    {
+      "epc": "Calcium Channel Blocker",
+      "reviews": 1009,
+      "stopped": 280,
+      "stopped_rate": 0.2775,
+      "stopped_lo": 0.2508,
+      "stopped_hi": 0.3059,
+      "ae_stop_rate": 0.2607,
+      "ae_stop_lo": 0.2345,
+      "ae_stop_hi": 0.2886,
+      "share_adverse_event": 0.9393,
+      "share_lack_of_efficacy": 0.0286,
+      "share_cost_access": 0.0036,
+      "top_quit_pts": [
+        [
+          "FATIGUE",
+          54
+        ],
+        [
+          "DIZZINESS",
+          53
+        ],
+        [
+          "ANXIETY",
+          43
+        ],
+        [
+          "HEADACHE",
+          39
+        ],
+        [
+          "PALPITATIONS",
+          27
+        ]
+      ]
+    },
+    {
+      "epc": "Phenothiazine",
+      "reviews": 760,
+      "stopped": 196,
+      "stopped_rate": 0.2579,
+      "stopped_lo": 0.2281,
+      "stopped_hi": 0.2902,
+      "ae_stop_rate": 0.2526,
+      "ae_stop_lo": 0.223,
+      "ae_stop_hi": 0.2847,
+      "share_adverse_event": 0.9796,
+      "share_lack_of_efficacy": 0.0051,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "ANXIETY",
+          58
+        ],
+        [
+          "PANIC ATTACK",
+          38
+        ],
+        [
+          "RESTLESSNESS",
+          36
+        ],
+        [
+          "NAUSEA",
+          27
+        ],
+        [
+          "DIZZINESS",
+          14
+        ]
+      ]
+    },
+    {
+      "epc": "Atypical Antipsychotic",
+      "reviews": 8016,
+      "stopped": 1934,
+      "stopped_rate": 0.2413,
+      "stopped_lo": 0.232,
+      "stopped_hi": 0.2508,
+      "ae_stop_rate": 0.2231,
+      "ae_stop_lo": 0.2141,
+      "ae_stop_hi": 0.2323,
+      "share_adverse_event": 0.9245,
+      "share_lack_of_efficacy": 0.0372,
+      "share_cost_access": 0.0109,
+      "top_quit_pts": [
+        [
+          "WEIGHT INCREASED",
+          455
+        ],
+        [
+          "FATIGUE",
+          219
+        ],
+        [
+          "ANXIETY",
+          210
+        ],
+        [
+          "INSOMNIA",
+          132
+        ],
+        [
+          "RESTLESSNESS",
+          130
+        ]
+      ]
+    },
+    {
+      "epc": "Histamine-2 Receptor Antagonist",
+      "reviews": 301,
+      "stopped": 88,
+      "stopped_rate": 0.2924,
+      "stopped_lo": 0.2438,
+      "stopped_hi": 0.3461,
+      "ae_stop_rate": 0.2591,
+      "ae_stop_lo": 0.2129,
+      "ae_stop_hi": 0.3115,
+      "share_adverse_event": 0.8864,
+      "share_lack_of_efficacy": 0.0455,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "ANXIETY",
+          23
+        ],
+        [
+          "STOMACH DISCOMFORT",
+          17
+        ],
+        [
+          "HEADACHE",
+          13
+        ],
+        [
+          "PANIC ATTACK",
+          13
+        ],
+        [
+          "PALPITATIONS",
+          12
+        ]
+      ]
+    },
+    {
+      "epc": "Angiotensin 2 Receptor Blocker",
+      "reviews": 924,
+      "stopped": 236,
+      "stopped_rate": 0.2554,
+      "stopped_lo": 0.2283,
+      "stopped_hi": 0.2845,
+      "ae_stop_rate": 0.2359,
+      "ae_stop_lo": 0.2097,
+      "ae_stop_hi": 0.2644,
+      "share_adverse_event": 0.9237,
+      "share_lack_of_efficacy": 0.0339,
+      "share_cost_access": 0.0212,
+      "top_quit_pts": [
+        [
+          "FATIGUE",
+          39
+        ],
+        [
+          "DIZZINESS",
+          36
+        ],
+        [
+          "HEADACHE",
+          27
+        ],
+        [
+          "ANXIETY",
+          26
+        ],
+        [
+          "NAUSEA",
+          19
+        ]
+      ]
+    },
+    {
+      "epc": "Nitroimidazole Antimicrobial",
+      "reviews": 2519,
+      "stopped": 637,
+      "stopped_rate": 0.2529,
+      "stopped_lo": 0.2363,
+      "stopped_hi": 0.2702,
+      "ae_stop_rate": 0.2227,
+      "ae_stop_lo": 0.2069,
+      "ae_stop_hi": 0.2394,
+      "share_adverse_event": 0.8807,
+      "share_lack_of_efficacy": 0.0283,
+      "share_cost_access": 0.0078,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          226
+        ],
+        [
+          "DIZZINESS",
+          129
+        ],
+        [
+          "HEADACHE",
+          124
+        ],
+        [
+          "FATIGUE",
+          102
+        ],
+        [
+          "DIARRHOEA",
+          82
+        ]
+      ]
+    }
+  ],
+  "top_classes_by_lack_of_efficacy_share_min_stops": [
+    {
+      "epc": "Calcitonin Gene-related Peptide Receptor Antagonist",
+      "reviews": 452,
+      "stopped": 80,
+      "stopped_rate": 0.177,
+      "stopped_lo": 0.1446,
+      "stopped_hi": 0.2149,
+      "ae_stop_rate": 0.135,
+      "ae_stop_lo": 0.1065,
+      "ae_stop_hi": 0.1695,
+      "share_adverse_event": 0.7625,
+      "share_lack_of_efficacy": 0.2625,
+      "share_cost_access": 0.025,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          23
+        ],
+        [
+          "DIZZINESS",
+          12
+        ],
+        [
+          "MIGRAINE",
+          8
+        ],
+        [
+          "STOMACH DISCOMFORT",
+          6
+        ],
+        [
+          "HEADACHE",
+          5
+        ]
+      ]
+    },
+    {
+      "epc": "Phosphodiesterase 4 Inhibitor",
+      "reviews": 651,
+      "stopped": 168,
+      "stopped_rate": 0.2581,
+      "stopped_lo": 0.2259,
+      "stopped_hi": 0.293,
+      "ae_stop_rate": 0.1997,
+      "ae_stop_lo": 0.1708,
+      "ae_stop_hi": 0.2321,
+      "share_adverse_event": 0.7738,
+      "share_lack_of_efficacy": 0.1786,
+      "share_cost_access": 0.0238,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          27
+        ],
+        [
+          "DIARRHOEA",
+          25
+        ],
+        [
+          "HEADACHE",
+          21
+        ],
+        [
+          "BURNING SENSATION",
+          14
+        ],
+        [
+          "STOMACH DISCOMFORT",
+          10
+        ]
+      ]
+    },
+    {
+      "epc": "Orexin Receptor Antagonist",
+      "reviews": 721,
+      "stopped": 186,
+      "stopped_rate": 0.258,
+      "stopped_lo": 0.2274,
+      "stopped_hi": 0.2911,
+      "ae_stop_rate": 0.208,
+      "ae_stop_lo": 0.18,
+      "ae_stop_hi": 0.2392,
+      "share_adverse_event": 0.8065,
+      "share_lack_of_efficacy": 0.1667,
+      "share_cost_access": 0.0484,
+      "top_quit_pts": [
+        [
+          "NIGHTMARE",
+          47
+        ],
+        [
+          "HEADACHE",
+          19
+        ],
+        [
+          "SLEEP PARALYSIS",
+          18
+        ],
+        [
+          "INSOMNIA",
+          15
+        ],
+        [
+          "FATIGUE",
+          13
+        ]
+      ]
+    },
+    {
+      "epc": "Opioid Agonist",
+      "reviews": 5195,
+      "stopped": 549,
+      "stopped_rate": 0.1057,
+      "stopped_lo": 0.0976,
+      "stopped_hi": 0.1143,
+      "ae_stop_rate": 0.0712,
+      "ae_stop_lo": 0.0645,
+      "ae_stop_hi": 0.0785,
+      "share_adverse_event": 0.674,
+      "share_lack_of_efficacy": 0.1548,
+      "share_cost_access": 0.0401,
+      "top_quit_pts": [
+        [
+          "NAUSEA",
+          54
+        ],
+        [
+          "DIZZINESS",
+          36
+        ],
+        [
+          "WITHDRAWAL SYNDROME",
+          35
+        ],
+        [
+          "HEADACHE",
+          29
+        ],
+        [
+          "PAIN",
+          29
+        ]
+      ]
+    },
+    {
+      "epc": "Guanylate Cyclase-C Agonist",
+      "reviews": 1054,
+      "stopped": 185,
+      "stopped_rate": 0.1755,
+      "stopped_lo": 0.1537,
+      "stopped_hi": 0.1997,
+      "ae_stop_rate": 0.1414,
+      "ae_stop_lo": 0.1216,
+      "ae_stop_hi": 0.1637,
+      "share_adverse_event": 0.8054,
+      "share_lack_of_efficacy": 0.1514,
+      "share_cost_access": 0.0378,
+      "top_quit_pts": [
+        [
+          "DIARRHOEA",
+          44
+        ],
+        [
+          "ABDOMINAL DISTENSION",
+          34
+        ],
+        [
+          "PAIN",
+          21
+        ],
+        [
+          "STOMACH DISCOMFORT",
+          18
+        ],
+        [
+          "DIARRHOEA HAEMORRHAGIC",
+          15
+        ]
+      ]
+    },
+    {
+      "epc": "Tumor Necrosis Factor Blocker",
+      "reviews": 1319,
+      "stopped": 282,
+      "stopped_rate": 0.2138,
+      "stopped_lo": 0.1925,
+      "stopped_hi": 0.2367,
+      "ae_stop_rate": 0.1554,
+      "ae_stop_lo": 0.1369,
+      "ae_stop_hi": 0.176,
+      "share_adverse_event": 0.727,
+      "share_lack_of_efficacy": 0.1454,
+      "share_cost_access": 0.0319,
+      "top_quit_pts": [
+        [
+          "PAIN",
+          18
+        ],
+        [
+          "FATIGUE",
+          16
+        ],
+        [
+          "RASH",
+          13
+        ],
+        [
+          "ARTHRALGIA",
+          11
+        ],
+        [
+          "HEADACHE",
+          11
+        ]
+      ]
+    },
+    {
+      "epc": "Histamine-1 Receptor Antagonist",
+      "reviews": 1514,
+      "stopped": 299,
+      "stopped_rate": 0.1975,
+      "stopped_lo": 0.1782,
+      "stopped_hi": 0.2183,
+      "ae_stop_rate": 0.1612,
+      "ae_stop_lo": 0.1435,
+      "ae_stop_hi": 0.1805,
+      "share_adverse_event": 0.8161,
+      "share_lack_of_efficacy": 0.1338,
+      "share_cost_access": 0.0268,
+      "top_quit_pts": [
+        [
+          "FATIGUE",
+          36
+        ],
+        [
+          "PRURITUS",
+          28
+        ],
+        [
+          "SOMNOLENCE",
+          26
+        ],
+        [
+          "ANXIETY",
+          24
+        ],
+        [
+          "HEADACHE",
+          19
+        ]
+      ]
+    },
+    {
+      "epc": "Interleukin-17A Antagonist",
+      "reviews": 386,
+      "stopped": 63,
+      "stopped_rate": 0.1632,
+      "stopped_lo": 0.1297,
+      "stopped_hi": 0.2034,
+      "ae_stop_rate": 0.1399,
+      "ae_stop_lo": 0.1088,
+      "ae_stop_hi": 0.1781,
+      "share_adverse_event": 0.8571,
+      "share_lack_of_efficacy": 0.127,
+      "share_cost_access": 0.0,
+      "top_quit_pts": [
+        [
+          "FATIGUE",
+          7
+        ],
+        [
+          "PAIN",
+          7
+        ],
+        [
+          "DIARRHOEA",
+          6
+        ],
+        [
+          "NAUSEA",
+          5
+        ],
+        [
+          "VOMITING",
+          4
+        ]
+      ]
+    },
+    {
+      "epc": "Antihistamine",
+      "reviews": 1468,
+      "stopped": 217,
+      "stopped_rate": 0.1478,
+      "stopped_lo": 0.1306,
+      "stopped_hi": 0.1669,
+      "ae_stop_rate": 0.1165,
+      "ae_stop_lo": 0.1011,
+      "ae_stop_hi": 0.1339,
+      "share_adverse_event": 0.788,
+      "share_lack_of_efficacy": 0.1244,
+      "share_cost_access": 0.0046,
+      "top_quit_pts": [
+        [
+          "SOMNOLENCE",
+          26
+        ],
+        [
+          "DIZZINESS",
+          21
+        ],
+        [
+          "FATIGUE",
+          20
+        ],
+        [
+          "ANXIETY",
+          18
+        ],
+        [
+          "DRY MOUTH",
+          10
+        ]
+      ]
+    },
+    {
+      "epc": "Serotonin-1b and Serotonin-1d Receptor Agonist",
+      "reviews": 968,
+      "stopped": 93,
+      "stopped_rate": 0.0961,
+      "stopped_lo": 0.0791,
+      "stopped_hi": 0.1163,
+      "ae_stop_rate": 0.0744,
+      "ae_stop_lo": 0.0595,
+      "ae_stop_hi": 0.0926,
+      "share_adverse_event": 0.7742,
+      "share_lack_of_efficacy": 0.1183,
+      "share_cost_access": 0.086,
+      "top_quit_pts": [
+        [
+          "DIZZINESS",
+          15
+        ],
+        [
+          "NAUSEA",
+          14
+        ],
+        [
+          "HEADACHE",
+          7
+        ],
+        [
+          "SOMNOLENCE",
+          7
+        ],
+        [
+          "VOMITING",
+          7
+        ]
+      ]
+    },
+    {
+      "epc": "Muscle Relaxant",
+      "reviews": 1206,
+      "stopped": 141,
+      "stopped_rate": 0.1169,
+      "stopped_lo": 0.1,
+      "stopped_hi": 0.1363,
+      "ae_stop_rate": 0.0896,
+      "ae_stop_lo": 0.0747,
+      "ae_stop_hi": 0.107,
+      "share_adverse_event": 0.766,
+      "share_lack_of_efficacy": 0.1135,
+      "share_cost_access": 0.0213,
+      "top_quit_pts": [
+        [
+          "FATIGUE",
+          17
+        ],
+        [
+          "SOMNOLENCE",
+          15
+        ],
+        [
+          "INSOMNIA",
+          13
+        ],
+        [
+          "DIZZINESS",
+          11
+        ],
+        [
+          "DRY MOUTH",
+          10
+        ]
+      ]
+    },
+    {
+      "epc": "Nonsteroidal Anti-inflammatory Drug",
+      "reviews": 2836,
+      "stopped": 327,
+      "stopped_rate": 0.1153,
+      "stopped_lo": 0.1041,
+      "stopped_hi": 0.1276,
+      "ae_stop_rate": 0.0945,
+      "ae_stop_lo": 0.0843,
+      "ae_stop_hi": 0.1058,
+      "share_adverse_event": 0.8196,
+      "share_lack_of_efficacy": 0.1101,
+      "share_cost_access": 0.0275,
+      "top_quit_pts": [
+        [
+          "STOMACH DISCOMFORT",
+          32
+        ],
+        [
+          "NAUSEA",
+          27
+        ],
+        [
+          "PAIN",
+          24
+        ],
+        [
+          "DIZZINESS",
+          23
+        ],
+        [
+          "HEADACHE",
+          19
+        ]
+      ]
+    },
+    {
+      "epc": "Calcineurin Inhibitor Immunosuppressant",
+      "reviews": 420,
+      "stopped": 70,
+      "stopped_rate": 0.1667,
+      "stopped_lo": 0.1341,
+      "stopped_hi": 0.2053,
+      "ae_stop_rate": 0.1238,
+      "ae_stop_lo": 0.0957,
+      "ae_stop_hi": 0.1588,
+      "share_adverse_event": 0.7429,
+      "share_lack_of_efficacy": 0.1,
+      "share_cost_access": 0.1286,
+      "top_quit_pts": [
+        [
+          "BURNING SENSATION",
+          9
+        ],
+        [
+          "EYE BURNS",
+          8
+        ],
+        [
+          "DRY EYE",
+          5
+        ],
+        [
+          "PRURITUS",
+          5
+        ],
+        [
+          "PAIN",
+          4
+        ]
+      ]
+    },
+    {
+      "epc": "CD20-directed Cytolytic Antibody",
+      "reviews": 271,
+      "stopped": 51,
+      "stopped_rate": 0.1882,
+      "stopped_lo": 0.1461,
+      "stopped_hi": 0.239,
+      "ae_stop_rate": 0.1513,
+      "ae_stop_lo": 0.1135,
+      "ae_stop_hi": 0.1988,
+      "share_adverse_event": 0.8039,
+      "share_lack_of_efficacy": 0.098,
+      "share_cost_access": 0.0196,
+      "top_quit_pts": [
+        [
+          "FATIGUE",
+          8
+        ],
+        [
+          "DIZZINESS",
+          3
+        ],
+        [
+          "LOSS OF CONTROL OF LEGS",
+          3
+        ],
+        [
+          "MYALGIA",
+          3
+        ],
+        [
+          "ALOPECIA",
+          2
+        ]
+      ]
+    },
+    {
+      "epc": "Tricyclic Antidepressant",
+      "reviews": 2731,
+      "stopped": 454,
+      "stopped_rate": 0.1662,
+      "stopped_lo": 0.1527,
+      "stopped_hi": 0.1807,
+      "ae_stop_rate": 0.1369,
+      "ae_stop_lo": 0.1246,
+      "ae_stop_hi": 0.1504,
+      "share_adverse_event": 0.8238,
+      "share_lack_of_efficacy": 0.0925,
+      "share_cost_access": 0.0176,
+      "top_quit_pts": [
+        [
+          "DRY MOUTH",
+          46
+        ],
+        [
+          "FATIGUE",
+          45
+        ],
+        [
+          "WEIGHT INCREASED",
+          45
+        ],
+        [
+          "DIZZINESS",
+          39
+        ],
+        [
+          "ANXIETY",
+          37
+        ]
+      ]
+    }
+  ],
+  "caveat": "Student-model labels validated only against the LLM teacher; reviewers are self-selected. Rates describe reviewers, not patients.",
+  "meta": {
+    "config": "configs/signals.yaml",
+    "git_sha": "986ac3c-dirty",
+    "built_utc": "2026-12-07T02:15:17+00:00"
+  }
+}
