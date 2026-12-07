@@ -53,3 +53,10 @@ healthcare_bert_final/
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Evidence explorer (Rust + Next.js)
+explorer/server/target/
+explorer/web/node_modules/
+explorer/web/.next/
+explorer/web/out/
+explorer/web/next-env.d.ts

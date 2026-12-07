@@ -12,7 +12,7 @@ A local LLM labels a sample of reviews (side effects, severity, discontinuation 
 validated against a human gold set and distilled into a fast encoder (BioClinical ModernBERT) that processes every review.
 Extracted side effects are normalised to MedDRA Preferred Terms (as used by FDA FAERS), then compared against
 FAERS reports and drug labels with standard disproportionality statistics (PRR/ROR).
-A Streamlit/Gradio evidence explorer shows per-drug findings with the real review quotes behind them.
+An evidence explorer (Rust API + Next.js UI, ADR-0028) shows per-drug findings with the real review quotes behind them.
 
 Constraints: **$0 budget** (no paid APIs), **single RTX 4060 Laptop GPU (8 GB)**, Windows 11.
 
@@ -46,7 +46,8 @@ src/medsignal/        Python package (all importable code lives here)
   normalization/      mention → MedDRA PT (retrieve → rerank → verify)
   signals/            FAERS / label comparison, PRR/ROR
   evaluation/         metrics, gold-set scoring, reports
-  app/                evidence explorer UI
+  app/                evidence explorer data bundle (export for the Rust server)
+explorer/             evidence explorer: server/ (Rust, axum) and web/ (Next.js static export)
 configs/              YAML configs (one per experiment/stage); no hard-coded paths in code
 data/                 NOT committed. raw/ interim/ processed/ annotations/ (gold set is the exception, see DATA.md)
 models/               NOT committed. Trained weights go to Hugging Face Hub.
@@ -68,7 +69,9 @@ uv run pytest                        # tests
 uv run ruff check . --fix            # lint
 uv run ruff format .                 # format
 uv run mypy src                      # type-check
-uv run pre-commit run --all-files    # everything CI runs
+uv run pre-commit run --all-files    # everything CI runs (Python)
+uv run python -m medsignal.app.export   # explorer data bundle -> data/processed/app
+docker build -t medsignal-explorer . && docker run --rm -p 7860:7860 medsignal-explorer
 uv add <pkg>   /  uv add --dev <pkg> # add dependency (updates pyproject + lock)
 ```
 

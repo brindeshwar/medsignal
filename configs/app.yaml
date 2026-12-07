@@ -1,0 +1,25 @@
+# Phase 5: evidence explorer bundle (medsignal.app.export, ADR-0028).
+signals_config: configs/signals.yaml
+data_config: configs/data.yaml
+normalization_config: configs/normalization.yaml
+
+reviews: data/interim/reviews.parquet
+out_dir: data/processed/app          # JSON bundle the Rust server loads (git-ignored)
+report: reports/app/export.json
+
+min_review_mentions: 3     # a drug-PT row is shown if >= 3 reviews mention it (24,689 rows)
+quotes_per_pt: 3           # review quotes shown behind each drug-PT row
+quote_max_chars: 280       # snippet window around the mention
+faers_top: 15              # strongest FAERS signals listed per drug, for contrast
+quote_sources: [drugrev]   # CC BY 4.0 text only; UCI text is "do not redistribute" (docs/DATA.md)
+
+space:                       # Hugging Face Docker Space (medsignal.app.deploy --push)
+  repo: medsignal-explorer
+  title: MedSignal explorer
+  short_description: Patient drug reviews vs FDA FAERS, with the quotes behind them
+  # Files uploaded, relative to the project root (build context of the Dockerfile).
+  include: [Dockerfile, .dockerignore, explorer/server/Cargo.toml, explorer/server/Cargo.lock,
+            "explorer/server/src/**/*", explorer/web/package.json, explorer/web/package-lock.json,
+            explorer/web/next.config.ts, explorer/web/tsconfig.json, explorer/web/eslint.config.mjs,
+            "explorer/web/app/**/*", "explorer/web/components/**/*", "explorer/web/lib/**/*",
+            "data/processed/app/**/*"]

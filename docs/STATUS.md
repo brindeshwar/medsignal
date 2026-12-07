@@ -3,19 +3,22 @@
 > **Hand-off file.** Every agent/person reads this first and updates it last (see AGENTS.md §2-3).
 > Keep "Now" short and current; append to the Session log, never rewrite history.
 
-**Current phase:** Phase 4 complete; Phase 5 (evidence explorer, write-up) next
-**Branches:** `feat/stop-profiles` (PR pending)
+**Current phase:** Phase 5 (product & write-up): explorer built, deployment and write-up next
+**Branches:** `feat/explorer` (PR pending)
 **Last updated:** 2026-12-07
 
 ## Now (in progress)
+
+- Evidence explorer (ADR-0028): Rust API (`explorer/server`) + Next.js static UI (`explorer/web`) + data bundle (`medsignal.app.export`, `reports/app/export.json`: 370 drugs, 24,689 drug-PT rows, 69,980 CC BY quotes, 24 MB). One Docker image (150 MB) runs locally on :7860.
 
 - Phase 4 merged (PR #35): MedDRA linking (ADR-0024; CADEC test B3-F1 0.671 with LLM rewrite), RxNav ingredients (ADR-0025), FAERS + review PRR/ROR, label check, zolpidem case study (ADR-0026). Numbers in `reports/normalization/` and `reports/signals/`.
 - Student models published (public, CC BY-NC 4.0, cards generated from `reports/student/`): https://huggingface.co/brindeshwar/medsignal-ade-span-bioclinical-modernbert and https://huggingface.co/brindeshwar/medsignal-review-labels-bioclinical-modernbert
 
 ## Next (ordered)
 
-1. Phase 5: evidence explorer (per-drug ADE profile vs FAERS/label, review quotes, disclaimers), HF Space, README rewrite, report.
-2. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug.
+1. Deploy the image as a Hugging Face Docker Space (needs owner OK: it publishes review quotes, CC BY 4.0 with attribution).
+2. README rewrite with final numbers, figures and demo link; technical report (owner's own words); release v1.0.0.
+3. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug.
 
 ## Blockers / waiting on owner
 
@@ -145,3 +148,10 @@
 - Lesson recorded: a question from the owner ("ollama is down?") is not an instruction to act.
 - Merged PR #35 (Phase 4). Published both student models to the HF Hub (checked anonymously: public, weights + cards present).
 - Stop-reason profiles (ADR-0027): 49,925 of 221,552 reviews stopped/planned; adverse event 88.3% of stops. Classes from RxClass (315/370 ingredients; openFDA labels gave 159). ACE inhibitor -> cough, SGLT2 -> candida, statins -> muscle as sanity checks. Phase 4 complete.
+
+### 2026-12-07 (Claude Code): Phase 5 explorer
+- Merged PR #36 (HF links) and PR #37 (stop profiles). Owner chose Rust backend + Next.js frontend, hosted as one Docker image on HF Spaces (ADR-0028).
+- `medsignal.app.export` writes the JSON bundle; quotes only from CC BY 4.0 DrugRev text (UCI copy is not redistributable; reviews in both sources are quoted only when the DrugRev text has the same letters and digits).
+- Rust server (axum): search over ingredient and brand names, per-drug and per-class JSON, static UI, gzip; 4 tests; rustfmt/clippy run in Docker and CI (not installed globally). Next.js 16 static export: home with the live zolpidem case study, drug page (review vs FAERS PRR intervals per MedDRA term, label status, expandable quotes, stop reasons, top FAERS terms), class list and pages, method and limitations page. Checked in the browser in light, dark, desktop and mobile.
+- CI gains Rust (fmt, clippy, test) and web (lint, build) jobs.
+- Seen in the quotes: "wake up throughout nite" linked to SOMNAMBULISM, a linking error the app shows openly (ADR-0024 weakness).

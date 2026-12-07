@@ -1,0 +1,10 @@
+# Build context for the explorer image: only its sources and the exported data bundle.
+*
+!Dockerfile
+!explorer/web/
+!explorer/server/
+!data/processed/app/
+explorer/web/node_modules/
+explorer/web/.next/
+explorer/web/out/
+explorer/server/target/
