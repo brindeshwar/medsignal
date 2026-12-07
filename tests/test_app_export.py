@@ -63,3 +63,16 @@ def test_pick_quotes_one_per_review_most_liked_first() -> None:
     assert [x["rating"] for x in q] == [9, 3]  # c is UCI-only (not quotable); a once
     assert q[0]["date"] == "2019-01"
     assert _hl(q[0]["text"], *q[0]["hl"]) == "nausea"
+
+
+def test_deploy_collect_and_space_card(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from medsignal.app.deploy import collect, space_readme
+
+    (tmp_path / "a" / "b").mkdir(parents=True)
+    (tmp_path / "a" / "b" / "x.json").write_text("{}")
+    (tmp_path / "Dockerfile").write_text("FROM x")
+    files = collect(tmp_path, ["Dockerfile", "a/**/*", "Dockerfile"])
+    assert [f.relative_to(tmp_path).as_posix() for f in files] == ["Dockerfile", "a/b/x.json"]
+    card = space_readme({"title": "T", "short_description": "S"}, "https://example.org", "abc123")
+    assert card.startswith("---\n") and "sdk: docker" in card and "app_port: 7860" in card
+    assert "not medical advice" in card and "abc123" in card
