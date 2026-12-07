@@ -4,7 +4,7 @@
 > Keep "Now" short and current; append to the Session log, never rewrite history.
 
 **Current phase:** Phase 5 (product & write-up): explorer live, write-up next
-**Branches:** `docs/readme` (not pushed)
+**Branches:** `docs/report-outline` (not pushed)
 **Last updated:** 2026-12-07
 
 ## Now (in progress)
@@ -17,7 +17,7 @@
 
 ## Next (ordered)
 
-1. Technical report (owner's own words); release v1.0.0.
+1. Technical report in the owner's own words, from the scaffold `reports/medsignal_report_outline.md` (sections, numbers with sources, figure picks); then release v1.0.0.
 2. Known weaknesses to address or state in the write-up: context-free linking ("cramps" -> MUSCLE CRAMP in contraceptive reviews, where it usually means menstrual cramps); label check is a string match (synonyms such as "weight gain" vs WEIGHT INCREASED are missed, so "not on label" is overstated); FAERS counts all listed drugs, not only the suspect drug. Seen in the app: "Candida sepsis" among SGLT2 inhibitor stops (14 reviews) is almost certainly yeast infections mislinked.
 
 ## Blockers / waiting on owner
@@ -158,3 +158,4 @@
 - Merged PR #38. HF refused a Docker Space (HTTP 402, PRO required); owner chose a free static Space (ADR-0029). Static mode in the UI (bundle under /data, in-browser search with the server's ranking, file links because the host serves index.html only at the root). Deployed and checked live: search, drug, class and method pages work; the only console errors are harmless prefetch 404s.
 - Replaced the "Sprintec" example: reviews of it are filed under the generic name, so the brand is not searchable. Examples are now Ambien, Mirena, Lisinopril, Jardiance, Zoloft.
 - Merged PR #39. README rewritten for the finished project: demo and model links, screenshot of the zolpidem case study (`reports/figures/explorer_zolpidem.png`, captured from the live Space with headless Edge via playwright-core in `.cache/shot`), results tables for extraction, review labels, MedDRA linking, signals and stop profiles (each with its source report), explorer and Docker instructions, limitations, full pipeline commands. Fixed stale claims (WebMD, ~215K reviews, 3,000+ drugs, human gold set).
+- Merged PR #40 (README). Added `reports/medsignal_report_outline.md`: a scaffold for the owner's technical report (section plan, word budgets, every headline number with its source file, error-analysis cases, pre-PDF checklist). No report prose written by the agent, per PLAN.
