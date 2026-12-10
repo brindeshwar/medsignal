@@ -26,5 +26,5 @@ technical_report:
   markdown: reports/medsignal_report.md
   html: .cache/report/medsignal_report.html
   pdf: reports/medsignal_report.pdf
-  browser_profile: .cache/report/browser-profile
+  browser_profile: .cache/report/profiles   # a fresh profile per run is created inside
   footer: "Research prototype, not medical advice."
