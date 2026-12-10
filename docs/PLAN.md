@@ -100,7 +100,7 @@ drug labels, shipped as an evidence explorer with open models and an honest writ
 - [x] Dockerfile; `docker run` reproduces the app locally (Rust API + UI, ADR-0028)
 - [x] README rewritten with final results, figures, demo link
 - [x] Technical report (`reports/medsignal_report.md` → PDF, 6 pages); drafted by the agent at the owner's request (ADR-0030)
-- [ ] Release `v1.0.0`; CHANGELOG updated
+- [x] Release `v1.0.0`; CHANGELOG updated
 
 **Acceptance:** a stranger can open the demo, understand the finding in 1 minute, and reproduce the numbers.
 

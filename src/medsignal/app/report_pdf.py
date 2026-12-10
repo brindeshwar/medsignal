@@ -14,6 +14,8 @@ import argparse
 import logging
 import shutil
 import subprocess
+import tempfile
+import time
 from pathlib import Path
 
 import markdown
@@ -79,22 +81,44 @@ def find_browser(explicit: str | None) -> str:
     raise SystemExit("no Edge/Chrome found; pass --browser /path/to/msedge-or-chrome")
 
 
-def print_pdf(browser: str, html: Path, pdf: Path, profile: Path) -> None:
-    """Headless print of ``html`` to ``pdf`` without browser headers/footers."""
+def print_pdf(
+    browser: str, html: Path, pdf: Path, profile_root: Path, timeout_s: float = 120
+) -> None:
+    """Headless print of ``html`` to ``pdf`` without browser headers/footers.
+
+    Each run gets a fresh browser profile so a leftover headless process cannot hold it locked.
+    On Windows the browser launcher can return before the PDF is written, so the file is awaited
+    until its size stops changing.
+    """
     pdf.unlink(missing_ok=True)
-    cmd = [
-        browser,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-first-run",
-        "--no-pdf-header-footer",
-        f"--user-data-dir={profile}",
-        f"--print-to-pdf={pdf}",
-        html.resolve().as_uri(),
-    ]
-    subprocess.run(cmd, check=True, capture_output=True, timeout=180)
-    if not pdf.exists():
-        raise SystemExit(f"browser did not write {pdf}")
+    profile_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=profile_root, ignore_cleanup_errors=True) as profile:
+        cmd = [
+            browser,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-first-run",
+            "--no-pdf-header-footer",
+            f"--user-data-dir={profile}",
+            f"--print-to-pdf={pdf}",
+            html.resolve().as_uri(),
+        ]
+        subprocess.run(cmd, check=True, capture_output=True, timeout=timeout_s)
+        if not wait_for_file(pdf, timeout_s):
+            raise SystemExit(f"browser did not write {pdf}")
+
+
+def wait_for_file(path: Path, timeout_s: float, poll_s: float = 0.5) -> bool:
+    """True once ``path`` exists with a non-zero size that is unchanged between two polls."""
+    deadline = time.monotonic() + timeout_s
+    last = -1
+    while time.monotonic() < deadline:
+        size = path.stat().st_size if path.exists() else -1
+        if size > 0 and size == last:
+            return True
+        last = size
+        time.sleep(poll_s)
+    return False
 
 
 def main(argv: list[str] | None = None) -> int:

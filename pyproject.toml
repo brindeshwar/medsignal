@@ -1,6 +1,6 @@
 [project]
 name = "medsignal"
-version = "0.1.0"
+version = "1.0.0"
 description = "Drug-safety signals from patient reviews: LLM-distilled adverse-event and discontinuation extraction, compared with FDA FAERS and drug labels."
 readme = "README.md"
 license = "MIT"
