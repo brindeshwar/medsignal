@@ -112,7 +112,7 @@ Source: [`reports/signals/summary.json`](reports/signals/summary.json).
   often over mood swings and weight gain.
 - Known pharmacology shows up as a sanity check: cough for ACE inhibitors, genital yeast infection for SGLT2
   inhibitors, muscle complaints for statins.
-- "Didn't work" is the largest share of stops for CGRP antagonists (migraine), at 26%.
+- CGRP receptor antagonists (migraine prevention) have the highest share of stops for "didn't work" of any class, 26%.
 
 Source: [`reports/signals/stop_profiles.json`](reports/signals/stop_profiles.json).
 
